@@ -72,7 +72,7 @@ export function Venue({ config }: { config: InviteConfig }) {
 
   return (
     <section ref={sectionRef} className="relative py-16 px-4 sm:px-8">
-      <div className="max-w-[440px] sm:max-w-[580px] lg:max-w-[820px] mx-auto">
+      <div className="max-w-[440px] sm:max-w-[600px] lg:max-w-[780px] mx-auto">
         <div className="text-center mb-8">
           <RevealText
             as="p"

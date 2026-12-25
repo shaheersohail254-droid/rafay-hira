@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import React from "react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 
 interface FlipDigitProps {
   value: number;
@@ -14,14 +14,7 @@ interface FlipDigitProps {
  */
 export function FlipDigit({ value, label, pad = 2 }: FlipDigitProps) {
   const formatted = String(Math.max(0, value)).padStart(pad, "0");
-  const [prev, setPrev] = useState(formatted);
-
-  useEffect(() => {
-    if (formatted !== prev) {
-      const id = setTimeout(() => setPrev(formatted), 380);
-      return () => clearTimeout(id);
-    }
-  }, [formatted, prev]);
+  const reduced = useReducedMotion();
 
   return (
     <div className="flex flex-col items-center gap-2.5">
@@ -29,7 +22,7 @@ export function FlipDigit({ value, label, pad = 2 }: FlipDigitProps) {
         className="relative w-[58px] min-[375px]:w-[66px] sm:w-[88px] md:w-[100px] h-[72px] min-[375px]:h-[82px] sm:h-[104px] md:h-[118px] rounded-t-[34px] md:rounded-t-[48px] rounded-b-xl border border-[#C8A86B]/65 overflow-hidden shadow-[0_18px_38px_-10px_rgba(6,4,10,0.72),inset_0_1px_0_rgba(255,244,218,0.16)]"
         style={{
           background:
-            "linear-gradient(180deg, #3B3242 0%, #2D2535 49%, #201927 50%, #261E2F 100%)",
+            "linear-gradient(180deg, color-mix(in srgb, var(--night-bg-2) 92%, #fff 8%) 0%, var(--night-bg-2) 49%, color-mix(in srgb, var(--night-bg) 92%, #000 8%) 50%, var(--night-bg) 100%)",
           perspective: "480px",
         }}
       >
@@ -71,10 +64,15 @@ export function FlipDigit({ value, label, pad = 2 }: FlipDigitProps) {
           <AnimatePresence mode="popLayout" initial={false}>
             <motion.span
               key={formatted}
-              initial={{ rotateX: -72, opacity: 0.25, y: -6 }}
+              initial={
+                reduced ? false : { rotateX: -72, opacity: 0.25, y: -6 }
+              }
               animate={{ rotateX: 0, opacity: 1, y: 0 }}
-              exit={{ rotateX: 72, opacity: 0, y: 6 }}
-              transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+              exit={reduced ? undefined : { rotateX: 72, opacity: 0, y: 6 }}
+              transition={{
+                duration: reduced ? 0.01 : 0.42,
+                ease: [0.22, 1, 0.36, 1],
+              }}
               style={{
                 transformOrigin: "50% 50%",
                 backfaceVisibility: "hidden",

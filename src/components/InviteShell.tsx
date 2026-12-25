@@ -26,12 +26,23 @@ import { Petals } from "@/components/effects/Petals";
 function InviteViewport({ config }: { config: InviteConfig }) {
   const { isOpened, isMusicPlaying, toggleMusic } = useInviteContext();
 
+  const preloadSrcs = React.useMemo(
+    () => [
+      config.images.heroCouple,
+      config.images.doorwaySurround,
+      config.images.introCourtyard,
+      config.images.doorLeft,
+      config.images.doorRight,
+    ],
+    [config.images]
+  );
+
   return (
     <div className="relative min-h-[100dvh] w-full overflow-x-clip">
       {/* Preloader & Intro Gate */}
       <Preloader
         monogram={config.couple.monogram}
-        heroImageSrc={config.images.heroCouple}
+        preloadSrcs={preloadSrcs}
       />
       <IntroGate config={config} />
 
@@ -65,7 +76,7 @@ function InviteViewport({ config }: { config: InviteConfig }) {
           className="pointer-events-none absolute inset-x-0 top-0 h-[85vh] z-0 opacity-65"
           style={{
             background:
-              "radial-gradient(ellipse 80% 55% at 50% 18%, rgba(255,255,255,0.85) 0%, rgba(239,230,216,0.28) 55%, transparent 100%)",
+              "radial-gradient(ellipse 80% 55% at 50% 18%, color-mix(in srgb, var(--surface) 78%, transparent) 0%, color-mix(in srgb, var(--bg-2) 28%, transparent) 55%, transparent 100%)",
           }}
         />
 
@@ -75,8 +86,8 @@ function InviteViewport({ config }: { config: InviteConfig }) {
           className="pointer-events-none fixed inset-0 z-30 paper-grain"
         />
 
-        {/* Whisper-light Rose Petals Gently Drifting Only After Doors Open */}
-        {isOpened && <Petals fixed density="low" className="z-20" />}
+        {/* Whisper-light Rose Petals Gently Drifting Behind Cards After Doors Open */}
+        {isOpened && <Petals fixed density="low" className="z-[5]" />}
 
         {/* Delicate Perimeter Gold Frame */}
         <div

@@ -46,7 +46,7 @@ export const THEME_PRESETS: Record<ThemePresetId, ThemeTokens> = {
     nightBg: "#191621",
     nightBg2: "#221C28",
     nightInk: "#FAF6EE",
-    petal1: "#F9EBEE",
+    petal1: "#FFEFF4",
     petal2: "#FFFFFF",
     backdrop: "#EAE0D0",
     themeColor: "#FBF8F3",

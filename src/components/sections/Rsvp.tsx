@@ -21,7 +21,7 @@ export function Rsvp({ config }: { config: InviteConfig }) {
 
   return (
     <section className="relative py-16 px-4 sm:px-8">
-      <div className="max-w-[440px] sm:max-w-[580px] lg:max-w-[920px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <div className="max-w-[440px] sm:max-w-[600px] lg:max-w-[780px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-7 items-start">
         {/* Looking Forward Block */}
         <PerspectiveCard
           tiltStrength={2.0}
@@ -48,7 +48,7 @@ export function Rsvp({ config }: { config: InviteConfig }) {
             </svg>
           </DrawSVG>
 
-          <div className="text-[19px] sm:text-[21px] font-serif font-bold text-[var(--ink)] leading-relaxed flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
+          <div className="text-[18px] sm:text-[19px] font-serif font-bold text-[var(--ink)] leading-relaxed flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
             {config.lookingForward.map((name, i) => (
               <React.Fragment key={name}>
                 <span className="inline-block whitespace-nowrap">{name}</span>
@@ -128,7 +128,7 @@ export function Rsvp({ config }: { config: InviteConfig }) {
                 onChange={(e) => setGuestName(e.target.value)}
                 placeholder="e.g. Tariq Mahmood & Family"
                 required
-                className="w-full rounded-xl border border-[var(--gold)]/45 bg-[var(--bg)]/65 px-4 py-2.5 text-[15px] font-bold text-[var(--ink)] placeholder:font-semibold placeholder:text-[var(--muted)]/75 focus:outline-none focus:border-[var(--gold-dark)] transition-colors"
+                className="w-full rounded-xl border border-[var(--gold-dark)]/35 bg-[var(--bg)]/75 px-4 py-2.5 text-[15px] font-bold text-[var(--ink)] placeholder:font-semibold placeholder:text-[var(--muted)]/85 focus:outline-none focus:border-[var(--gold-dark)] transition-colors"
               />
             </div>
 
@@ -145,7 +145,7 @@ export function Rsvp({ config }: { config: InviteConfig }) {
                 value={note}
                 onChange={(e) => setNote(e.target.value)}
                 placeholder="May Allah bless their union with love, barakah, and peace..."
-                className="w-full rounded-xl border border-[var(--gold)]/45 bg-[var(--bg)]/65 px-4 py-2.5 text-[15px] font-bold text-[var(--ink)] placeholder:font-semibold placeholder:text-[var(--muted)]/75 focus:outline-none focus:border-[var(--gold-dark)] transition-colors resize-none"
+                className="w-full rounded-xl border border-[var(--gold-dark)]/35 bg-[var(--bg)]/75 px-4 py-2.5 text-[15px] font-bold text-[var(--ink)] placeholder:font-semibold placeholder:text-[var(--muted)]/85 focus:outline-none focus:border-[var(--gold-dark)] transition-colors resize-none"
               />
             </div>
 

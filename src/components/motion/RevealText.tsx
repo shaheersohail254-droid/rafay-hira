@@ -112,17 +112,19 @@ export function RevealText({
         gsap.set(targets, {
           yPercent: effectiveSplit === "lines" ? 85 : 22,
           opacity: 0,
+          filter: blur ? "blur(3px)" : undefined,
           willChange: "transform, opacity",
         });
 
         gsap.to(targets, {
           yPercent: 0,
           opacity: 1,
+          filter: blur ? "blur(0px)" : undefined,
           duration,
           delay,
           stagger: stagger ?? defaultStagger,
           ease: EASE.expoOut,
-          clearProps: "willChange",
+          clearProps: "willChange,filter",
           scrollTrigger: triggerOnMount
             ? undefined
             : {

@@ -115,8 +115,8 @@ export function Countdown({ config }: { config: InviteConfig }) {
           className="relative overflow-hidden rounded-3xl border border-[#C5A467]/60 shadow-[0_28px_72px_rgba(12,8,16,0.38)]"
           style={{
             background:
-              "radial-gradient(ellipse 80% 55% at 50% 0%, rgba(226,198,141,0.12) 0%, transparent 65%), linear-gradient(180deg, #1E1928 0%, #171320 52%, #120E19 100%)",
-            color: "#FAF6EE",
+              "radial-gradient(ellipse 80% 55% at 50% 0%, rgba(226,198,141,0.12) 0%, transparent 65%), linear-gradient(180deg, var(--night-bg-2) 0%, var(--night-bg) 56%, color-mix(in srgb, var(--night-bg) 82%, #000 18%) 100%)",
+            color: "var(--night-ink)",
           }}
         >
           {/* Twinkling golden starfield across the velvet plum night sky */}
@@ -192,13 +192,18 @@ export function Countdown({ config }: { config: InviteConfig }) {
             <RevealText
               as="h2"
               split="words"
-              className="font-serif text-[clamp(1.85rem,6vw,2.35rem)] font-bold tracking-tight text-[#FAF4E8] mb-9"
+              className="font-serif text-[clamp(1.85rem,6vw,2.35rem)] font-bold tracking-tight text-[var(--night-ink)] mb-9"
             >
               {config.copy.countdownHeading}
             </RevealText>
 
             {timeLeft?.completed ? (
-              <div className="py-6 px-4 rounded-2xl border border-[#C5A467]/50 bg-[#221C28]/85 backdrop-blur-sm">
+              <div
+                className="py-6 px-4 rounded-2xl border border-[#C5A467]/50 backdrop-blur-sm"
+                style={{
+                  backgroundColor: "color-mix(in srgb, var(--night-bg-2) 85%, transparent)",
+                }}
+              >
                 <p className="font-script text-3xl text-[#F2D99B] mb-2">
                   {config.copy.countdownCompleted}
                 </p>

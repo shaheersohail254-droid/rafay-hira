@@ -14,7 +14,7 @@
   --night-bg: #191621;
   --night-bg-2: #221c28;
   --night-ink: #faf6ee;
-  --petal-1: #f9ebee;
+  --petal-1: #ffeff4;
   --petal-2: #ffffff;
   --backdrop: #eae0d0;
 }
@@ -54,17 +54,17 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-/* Luxury Metallic Gold Foil Text */
+/* Luxury Metallic Gold Foil Text (burnished stops keep high contrast on ivory & white) */
 .gold-foil-text {
   background-image: linear-gradient(
     115deg,
-    var(--gold-dark) 0%,
-    var(--gold) 24%,
-    var(--gold-light) 44%,
-    #fff4d2 50%,
-    var(--gold-light) 56%,
-    var(--gold) 76%,
-    var(--gold-dark) 100%
+    color-mix(in srgb, var(--gold-dark) 88%, var(--ink) 12%) 0%,
+    var(--gold-dark) 26%,
+    color-mix(in srgb, var(--gold) 82%, var(--gold-dark) 18%) 46%,
+    color-mix(in srgb, var(--gold-light) 34%, var(--gold) 66%) 50%,
+    color-mix(in srgb, var(--gold) 82%, var(--gold-dark) 18%) 54%,
+    var(--gold-dark) 74%,
+    color-mix(in srgb, var(--gold-dark) 88%, var(--ink) 12%) 100%
   );
   background-size: 240% 100%;
   background-position: 100% 50%;
@@ -72,18 +72,18 @@ body {
   background-clip: text;
   color: transparent;
   -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 1px 1px rgba(138, 106, 50, 0.14));
+  filter: drop-shadow(0 1px 1px rgba(46, 34, 22, 0.14));
   animation: goldFoilSweep 7.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite;
 }
 
 .gold-foil-static {
   background-image: linear-gradient(
     130deg,
-    var(--gold-dark) 0%,
-    var(--gold) 32%,
-    var(--gold-light) 52%,
-    var(--gold) 72%,
-    var(--gold-dark) 100%
+    color-mix(in srgb, var(--gold-dark) 88%, var(--ink) 12%) 0%,
+    var(--gold-dark) 34%,
+    color-mix(in srgb, var(--gold) 78%, var(--gold-dark) 22%) 52%,
+    var(--gold-dark) 70%,
+    color-mix(in srgb, var(--gold-dark) 88%, var(--ink) 12%) 100%
   );
   -webkit-background-clip: text;
   background-clip: text;
@@ -114,32 +114,12 @@ body {
 }
 
 /* Cotton Paper Grain Overlay */
-/* Feathers the rectangular edges of the photographic doorway frame so the
-   scene dissolves into the ivory page instead of ending in a hard box. */
-.doorway-feather {
-  -webkit-mask-image:
-    linear-gradient(to right, transparent 0%, #000 9%, #000 91%, transparent 100%),
-    linear-gradient(to bottom, transparent 0%, #000 6%, #000 90%, transparent 100%);
-  -webkit-mask-composite: source-in;
-  mask-image:
-    linear-gradient(to right, transparent 0%, #000 9%, #000 91%, transparent 100%),
-    linear-gradient(to bottom, transparent 0%, #000 6%, #000 90%, transparent 100%);
-  mask-composite: intersect;
-}
-
 .paper-grain {
   background-image: url("/textures/paper-grain.png");
   background-repeat: repeat;
   background-size: 192px 192px;
   mix-blend-mode: multiply;
   opacity: 0.42;
-}
-
-/* Soft Inner Vignette for Invitation Card */
-.card-vignette {
-  box-shadow:
-    inset 0 0 64px rgba(138, 106, 50, 0.08),
-    0 24px 80px -20px rgba(45, 34, 18, 0.22);
 }
 
 /* Arabic / Urdu Typography Safeguards */
@@ -158,21 +138,6 @@ body {
   unicode-bidi: isolate;
   letter-spacing: 0 !important;
   line-height: 2.25;
-}
-
-/* Faint Islamic Geometric Star Lattice Pattern */
-.islamic-lattice-bg {
-  background-image: radial-gradient(
-      circle at 50% 50%,
-      color-mix(in srgb, var(--gold) 12%, transparent) 1px,
-      transparent 1px
-    ),
-    radial-gradient(
-      circle at 0% 0%,
-      color-mix(in srgb, var(--gold) 9%, transparent) 1px,
-      transparent 1px
-    );
-  background-size: 28px 28px;
 }
 
 /* Custom Scrollbar (subtle) */

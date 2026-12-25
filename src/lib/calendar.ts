@@ -31,7 +31,9 @@ export function buildIcsContent(event: InviteEvent, config: InviteConfig): strin
 
   const summary = `${event.name} — ${coupleTitle}`;
   const description = `${config.families.groomParents} & ${config.families.brideParents} ${config.families.hostLine} ${coupleTitle}. Time: ${event.displayTime}.`;
-  const location = `${event.venue.name}, ${event.venue.address}`;
+  const location = event.venue.address
+    ? `${event.venue.name}, ${event.venue.address}`
+    : event.venue.name;
 
   return [
     "BEGIN:VCALENDAR",
@@ -78,7 +80,9 @@ export function buildGoogleCalendarUrl(event: InviteEvent, config: InviteConfig)
     text: `${event.name} — ${coupleTitle}`,
     dates: `${formatUtcDate(start)}/${formatUtcDate(end)}`,
     details: `${config.families.groomParents} & ${config.families.brideParents} ${config.families.hostLine} ${coupleTitle}. Display time: ${event.displayTime}.`,
-    location: `${event.venue.name}, ${event.venue.address}`,
+    location: event.venue.address
+      ? `${event.venue.name}, ${event.venue.address}`
+      : event.venue.name,
   });
 
   return `https://calendar.google.com/calendar/render?${params.toString()}`;

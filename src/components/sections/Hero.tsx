@@ -285,14 +285,14 @@ export function Hero({ config }: HeroProps) {
   return (
     <section
       ref={sectionRef}
-      className="relative min-h-[100dvh] pt-10 sm:pt-12 pb-8 sm:pb-10 px-5 sm:px-8 lg:px-14 flex flex-col items-center justify-between overflow-hidden"
+      className="relative min-h-[100dvh] pt-7 sm:pt-12 pb-5 sm:pb-10 px-5 sm:px-8 lg:px-14 flex flex-col items-center justify-between overflow-hidden"
     >
       {/* Soft top warm light rays & gold dust */}
       <LightRays intensity="soft" />
       <GoldDust density="medium" />
 
       {/* Main Responsive Hero Grid: Stacked on Mobile, Full-Viewport Editorial 2-Column on Desktop */}
-      <div className="relative z-10 w-full max-w-6xl mx-auto my-auto grid grid-cols-1 lg:grid-cols-12 items-center gap-6 lg:gap-10 pt-2">
+      <div className="relative z-10 w-full max-w-6xl mx-auto my-auto grid grid-cols-1 lg:grid-cols-12 items-center gap-4 sm:gap-6 lg:gap-10 pt-1">
         {/* Main Typography Block with Scroll Depth Layering */}
         <motion.div
           style={reduced ? undefined : { y: textScrollY }}
@@ -302,21 +302,21 @@ export function Hero({ config }: HeroProps) {
             ref={bismillahRef}
             lang="ar"
             dir="rtl"
-            className="arabic-script text-[24px] sm:text-[30px] lg:text-[34px] gold-foil-text mb-3 sm:mb-4"
+            className="arabic-script text-[24px] sm:text-[30px] lg:text-[34px] gold-foil-text mb-2 sm:mb-4"
           >
             {config.islamic.bismillah}
           </p>
 
           <p
             ref={eyebrowRef}
-            className="text-[11px] sm:text-[12px] uppercase tracking-[0.32em] text-[var(--gold-dark)] font-bold mb-3 sm:mb-4 opacity-0"
+            className="text-[11px] sm:text-[12px] uppercase tracking-[0.32em] text-[var(--gold-dark)] font-bold mb-2.5 sm:mb-4 opacity-0"
           >
             {config.copy.heroEyebrow}
           </p>
 
           <div
             ref={hostRef}
-            className="max-w-[420px] text-[15px] sm:text-[16px] leading-relaxed text-[var(--ink)] mb-4 sm:mb-5 opacity-0"
+            className="max-w-[420px] text-[15px] sm:text-[16px] leading-relaxed text-[var(--ink)] mb-3 sm:mb-5 opacity-0"
           >
             <p className="font-bold text-[var(--ink)] tracking-wide">
               {config.families.groomParents}{" "}
@@ -329,7 +329,7 @@ export function Hero({ config }: HeroProps) {
           <div className="w-full px-1 flex flex-col items-center">
             <h1
               ref={groomRef}
-              className="font-script text-[clamp(2.35rem,9.5vw,3.15rem)] lg:text-[clamp(2.85rem,4.2vw,3.85rem)] leading-[1.2] text-[var(--ink)] px-2"
+              className="font-script text-[clamp(2.2rem,9vw,3.1rem)] lg:text-[clamp(2.85rem,4.2vw,3.85rem)] leading-[1.18] text-[var(--ink)] px-2"
             >
               {config.couple.groom.fullName}
             </h1>
@@ -338,14 +338,14 @@ export function Hero({ config }: HeroProps) {
               <>
                 <span
                   ref={ampRef}
-                  className="font-script text-[2rem] lg:text-[2.4rem] gold-foil-text my-0.5 drop-shadow-[0_0_12px_rgba(230,205,146,0.55)] opacity-0"
+                  className="font-script text-[1.85rem] lg:text-[2.4rem] gold-foil-text my-0.5 drop-shadow-[0_0_12px_rgba(230,205,146,0.45)] opacity-0"
                   aria-hidden="true"
                 >
                   &amp;
                 </span>
                 <h2
                   ref={brideRef}
-                  className="font-script text-[clamp(2.35rem,9.5vw,3.15rem)] lg:text-[clamp(2.85rem,4.2vw,3.85rem)] leading-[1.2] text-[var(--ink)] px-2"
+                  className="font-script text-[clamp(2.2rem,9vw,3.1rem)] lg:text-[clamp(2.85rem,4.2vw,3.85rem)] leading-[1.18] text-[var(--ink)] px-2"
                 >
                   {config.couple.bride.fullName}
                 </h2>
@@ -363,7 +363,7 @@ export function Hero({ config }: HeroProps) {
             </p>
           )}
 
-          <div ref={dividerWrapRef} className="mt-4 mb-2 lg:mb-4">
+          <div ref={dividerWrapRef} className="mt-3 sm:mt-4 mb-1 sm:mb-2 lg:mb-4">
             <Divider variant="diamond" idPrefix="hero-div" />
           </div>
         </motion.div>
@@ -382,21 +382,21 @@ export function Hero({ config }: HeroProps) {
                   rotateY: frameTiltY,
                 }
           }
-          className="lg:col-span-6 relative z-10 w-full max-w-[min(92vw,410px)] sm:max-w-[440px] lg:max-w-[min(36vw,54dvh,460px)] mx-auto will-change-transform"
+          className="lg:col-span-6 relative z-10 w-full max-w-[min(78vw,310px)] sm:max-w-[420px] lg:max-w-[min(36vw,54dvh,460px)] mx-auto will-change-transform"
         >
           <motion.div
             style={reduced ? undefined : { y: frameOffsetY }}
             ref={frameRef}
             className="opacity-0"
           >
-            <div className="relative aspect-[3/4] w-full">
-              {/* Soft warm sunlit ivory aura behind the arch so edges become one with #FBF8F3 */}
+            <div className="relative aspect-[3/4] w-full [mask-image:radial-gradient(ellipse_94%_94%_at_50%_50%,black_78%,transparent_100%)]">
+              {/* Soft theme-matched sunlit aura behind the arch so edges become one with canvas */}
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute -inset-6 rounded-full blur-2xl opacity-75"
                 style={{
                   background:
-                    "radial-gradient(ellipse at center, rgba(251,248,243,0.95) 0%, rgba(251,248,243,0.55) 55%, transparent 80%)",
+                    "radial-gradient(ellipse at center, color-mix(in srgb, var(--bg) 94%, transparent) 0%, color-mix(in srgb, var(--bg) 55%, transparent) 55%, transparent 80%)",
                 }}
               />
               <div
@@ -422,10 +422,13 @@ export function Hero({ config }: HeroProps) {
       {/* Scroll Cue */}
       <div
         ref={scrollCueRef}
-        className="relative z-10 mt-6 lg:mt-4 flex flex-col items-center gap-1.5 opacity-0"
+        className="relative z-10 mt-3 sm:mt-5 lg:mt-4 flex flex-col items-center gap-1 opacity-0"
       >
         <Crescent className="w-5 h-5 animate-bounce" />
-        <span className="w-px h-5 sm:h-6 bg-gradient-to-b from-[var(--gold)] to-transparent" />
+        <span className="text-[9.5px] uppercase tracking-[0.26em] text-[var(--gold-dark)] font-bold">
+          {config.copy.scrollCue}
+        </span>
+        <span className="w-px h-4 sm:h-5 bg-gradient-to-b from-[var(--gold-dark)]/70 to-transparent" />
       </div>
     </section>
   );

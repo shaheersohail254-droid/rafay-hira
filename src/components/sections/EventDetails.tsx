@@ -77,10 +77,10 @@ function EventCard({
 
   return (
     <div ref={cardRef} className="relative">
-      <PerspectiveCard tiltStrength={2.5} className="rounded-t-[170px] rounded-b-2xl">
-        <GoldShimmer className="rounded-t-[170px] rounded-b-2xl">
+      <PerspectiveCard tiltStrength={2.5} className="rounded-t-[170px] lg:rounded-t-[220px] rounded-b-2xl">
+        <GoldShimmer className="rounded-t-[170px] lg:rounded-t-[220px] rounded-b-2xl">
         <div
-          className="relative rounded-t-[170px] rounded-b-2xl border border-[var(--gold)]/55 px-6 sm:px-8 pt-14 pb-10 text-center shadow-[0_18px_48px_-16px_rgba(61,52,38,0.18)] overflow-hidden"
+          className="relative rounded-t-[170px] lg:rounded-t-[220px] rounded-b-2xl border border-[var(--gold)]/55 px-6 sm:px-8 pt-14 lg:pt-16 pb-10 lg:pb-12 text-center shadow-[0_18px_48px_-16px_rgba(61,52,38,0.18)] overflow-hidden"
           style={{
             background:
               "radial-gradient(circle at 50% 18%, color-mix(in srgb, var(--gold-light) 22%, transparent), transparent 62%), var(--surface)",
@@ -89,7 +89,7 @@ function EventCard({
           {/* Inner hairline border */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-2.5 rounded-t-[162px] rounded-b-xl border border-[var(--gold)]/30"
+            className="pointer-events-none absolute inset-2.5 rounded-t-[162px] lg:rounded-t-[212px] rounded-b-xl border border-[var(--gold)]/30"
           />
 
           <div className="relative z-10">
@@ -153,7 +153,7 @@ function EventCard({
 export function EventDetails({ config }: { config: InviteConfig }) {
   return (
     <section className="relative py-16 px-4 sm:px-8">
-      <div className="max-w-[440px] sm:max-w-[560px] lg:max-w-[660px] mx-auto">
+      <div className="max-w-[440px] sm:max-w-[600px] lg:max-w-[780px] mx-auto">
         <div className="text-center mb-9">
           <RevealText
             as="p"

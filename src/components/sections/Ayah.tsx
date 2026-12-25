@@ -11,7 +11,7 @@ import { Divider } from "@/components/ornaments/Divider";
 export function Ayah({ config }: { config: InviteConfig }) {
   return (
     <section className="relative py-16 sm:py-20 px-4 sm:px-8 overflow-hidden">
-      <CinematicReveal className="relative max-w-[440px] sm:max-w-[520px] lg:max-w-[600px] mx-auto px-12 sm:px-20 lg:px-24 pt-24 sm:pt-28 pb-12 sm:pb-16 flex flex-col items-center text-center">
+      <CinematicReveal className="relative max-w-[440px] sm:max-w-[540px] lg:max-w-[620px] mx-auto px-12 sm:px-20 lg:px-24 pt-24 sm:pt-28 pb-12 sm:pb-16 flex flex-col items-center text-center">
         {/* Soft Sunlit Sanctuary Alcove Glow behind Arch */}
         <div
           aria-hidden="true"

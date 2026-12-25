@@ -61,15 +61,15 @@ export function Petals({
 
     const readPalette = (): PetalPalette[] => {
       const style = getComputedStyle(document.documentElement);
-      const p1 = style.getPropertyValue("--petal-1").trim() || "#F9EBEE";
+      const p1 = style.getPropertyValue("--petal-1").trim() || "#FFEBF0";
       const p2 = style.getPropertyValue("--petal-2").trim() || "#FFFFFF";
       return [
-        // Pure bridal white petal with subtle ivory shadow edge
-        { base: "#F4F0EA", mid: "#FCFBF9", tip: p2, edge: "#D8CFC4" },
-        // Barely-there porcelain whisper blush rose petal
-        { base: "#F3DFE3", mid: p1, tip: "#FFFFFF", edge: "#D9C1C6" },
-        // Translucent white garden rose petal with softest blush-cream undertone
-        { base: "#F6E7EA", mid: "#FDF8F9", tip: p2, edge: "#DECBD0" },
+        // Luminous pure bridal white petal with warm champagne rim
+        { base: "#FFFDFB", mid: "#FFFFFF", tip: p2, edge: "#D5C3AE" },
+        // Bright sunlit whisper-blush rose petal
+        { base: "#FFEAF0", mid: p1, tip: "#FFFFFF", edge: "#E2BAC7" },
+        // Radiant pearl white-rose petal with luminous sheen
+        { base: "#FFF5F7", mid: "#FFFFFF", tip: p2, edge: "#DEC7CE" },
       ];
     };
 
@@ -108,7 +108,7 @@ export function Petals({
         swayAmp: (0.35 + Math.random() * 0.55) * depth,
         flutterPhase: Math.random() * Math.PI * 2,
         flutterSpeed: 0.018 + Math.random() * 0.025,
-        opacity: Math.min(0.84, 0.56 + Math.random() * 0.24 * depth),
+        opacity: Math.min(0.96, 0.78 + Math.random() * 0.18 * depth),
         colorIndex: Math.floor(Math.random() * 3),
         shapeVariant: Math.random() < 0.5 ? 1 : -1,
       };
@@ -166,11 +166,11 @@ export function Petals({
         ctx.scale(tilt, 1);
         ctx.globalAlpha = p.opacity;
 
-        // Delicate drop shadow lifts whisper-light white & blush petals softly off light pages
-        ctx.shadowColor = "rgba(92, 74, 70, 0.16)";
-        ctx.shadowBlur = 3.5;
-        ctx.shadowOffsetX = 0.7;
-        ctx.shadowOffsetY = 1.4;
+        // Crisp soft shadow lifts bright sunlit white & blush petals clearly off light ivory pages
+        ctx.shadowColor = "rgba(116, 94, 76, 0.20)";
+        ctx.shadowBlur = 4;
+        ctx.shadowOffsetX = 0.8;
+        ctx.shadowOffsetY = 1.6;
 
         // Three-stop warm botanical gradient across the cupped petal
         const grad = ctx.createLinearGradient(0, s * 0.85, 0, -s);
@@ -203,24 +203,24 @@ export function Petals({
         ctx.closePath();
         ctx.fill();
 
-        // Crisp warm bronze-beige petal contour (without duplicating shadow blur)
+        // Crisp warm champagne-rose petal contour (without duplicating shadow blur)
         ctx.shadowColor = "transparent";
         ctx.shadowBlur = 0;
         ctx.shadowOffsetX = 0;
         ctx.shadowOffsetY = 0;
         ctx.strokeStyle = pal.edge;
-        ctx.lineWidth = 0.7;
-        ctx.globalAlpha = Math.min(1, p.opacity * 0.58);
+        ctx.lineWidth = 0.75;
+        ctx.globalAlpha = Math.min(1, p.opacity * 0.68);
         ctx.stroke();
 
-        // Delicate petal center crease for realistic volume on medium/large petals
+        // Delicate petal center highlight crease for sunlit luminescence
         if (s > 7.5) {
           ctx.beginPath();
           ctx.moveTo(0, s * 0.65);
           ctx.quadraticCurveTo(s * 0.16 * dir, 0, s * 0.04 * dir, -s * 0.62);
-          ctx.strokeStyle = pal.base;
-          ctx.lineWidth = 0.6;
-          ctx.globalAlpha = p.opacity * 0.48;
+          ctx.strokeStyle = "#FFFFFF";
+          ctx.lineWidth = 0.7;
+          ctx.globalAlpha = Math.min(1, p.opacity * 0.65);
           ctx.stroke();
         }
 

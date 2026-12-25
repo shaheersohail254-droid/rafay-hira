@@ -14,6 +14,7 @@ export function Monogram({
   idPrefix = "mono",
 }: MonogramProps) {
   const gradId = `${idPrefix}-gold-grad`;
+  const textGradId = `${idPrefix}-text-grad`;
   return (
     <svg
       width={size}
@@ -27,7 +28,12 @@ export function Monogram({
       <defs>
         <linearGradient id={gradId} x1="0%" y1="0%" x2="100%" y2="100%">
           <stop offset="0%" stopColor="var(--gold-dark)" />
-          <stop offset="50%" stopColor="var(--gold-light)" />
+          <stop offset="50%" stopColor="var(--gold)" />
+          <stop offset="100%" stopColor="var(--gold-dark)" />
+        </linearGradient>
+        <linearGradient id={textGradId} x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="var(--gold-dark)" />
+          <stop offset="50%" stopColor="var(--ink)" />
           <stop offset="100%" stopColor="var(--gold-dark)" />
         </linearGradient>
       </defs>
@@ -79,11 +85,11 @@ export function Monogram({
         x="60"
         y="65"
         textAnchor="middle"
-        fill={`url(#${gradId})`}
+        fill={`url(#${textGradId})`}
         style={{
           fontFamily: "var(--font-cormorant), Georgia, serif",
           fontStyle: "italic",
-          fontWeight: 500,
+          fontWeight: 700,
           fontSize: text.length > 5 ? "16px" : "21px",
           letterSpacing: "0.08em",
         }}

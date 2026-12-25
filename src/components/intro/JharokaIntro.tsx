@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import {
   motion,
@@ -139,7 +139,7 @@ export function JharokaIntro({
         },
         0.02
       )
-      // 2. Doors respond IMMEDIATELY on click (power2.out starts moving on frame 1) & swing smoothly INWARD
+      // 2. Doors respond IMMEDIATELY on click & swing smoothly INWARD
       .to(
         leftDoorRef.current,
         {
@@ -177,7 +177,7 @@ export function JharokaIntro({
         },
         0.4
       )
-      // 3. Subtle warm sunlight blooms without washing out the mosque courtyard details
+      // 3. Subtle warm sunlight blooms without washing out courtyard details
       .to(
         glowRef.current,
         {
@@ -198,7 +198,7 @@ export function JharokaIntro({
         },
         0.28
       )
-      // 4. Multi-plane 3D camera fly-through anchored directly into the arched doorway opening
+      // 4. Multi-plane 3D camera fly-through anchored into the arched doorway opening
       .to(
         surroundRef.current,
         {
@@ -248,7 +248,7 @@ export function JharokaIntro({
       .to(
         bloomRef.current,
         {
-          opacity: 0.92,
+          opacity: 0.94,
           duration: 0.6,
           ease: "sine.inOut",
         },
@@ -256,7 +256,10 @@ export function JharokaIntro({
       );
   };
 
-  const monogramParts = config.couple.monogram.split("&").map((s) => s.trim());
+  const monogramParts = useMemo(
+    () => config.couple.monogram.split("&").map((s) => s.trim()),
+    [config.couple.monogram]
+  );
   const leftInitial = monogramParts[0] || "R";
   const rightInitial = monogramParts[1] || "H";
 
@@ -271,12 +274,10 @@ export function JharokaIntro({
       "drop-shadow(0 0.75px 0 rgba(255,246,225,0.4)) drop-shadow(0 -0.6px 0.3px rgba(44,29,11,0.62))",
   };
 
-  // Full double-door coordinate layer (w-[200%] inside each half-leaf) so R sits cleanly in the left panel,
-  // & centers flush on the 50% door seam, and H sits cleanly in the right panel — parting seamlessly when opened.
   const doorMonogramOverlay = (
     <div
       aria-hidden="true"
-      className="relative w-full h-full select-none pointer-events-none opacity-90"
+      className="relative w-full h-full select-none pointer-events-none opacity-95"
     >
       <span
         className="absolute left-[25.8%] top-[43.4%] -translate-x-1/2 -translate-y-1/2 font-serif font-semibold leading-none"
@@ -288,7 +289,7 @@ export function JharokaIntro({
         {leftInitial}
       </span>
       <span
-        className="absolute left-1/2 top-[43.7%] -translate-x-1/2 -translate-y-1/2 font-serif italic font-normal leading-none opacity-85"
+        className="absolute left-1/2 top-[43.7%] -translate-x-1/2 -translate-y-1/2 font-serif italic font-normal leading-none opacity-90"
         style={{
           ...inlaidBrassStyle,
           fontSize: "clamp(0.92rem, 2.05dvh, 1.2rem)",
@@ -313,7 +314,7 @@ export function JharokaIntro({
       ref={rootRef}
       role="button"
       tabIndex={0}
-      aria-label={`${config.copy.introPrompt}. ${config.couple.groom.fullName} and ${config.couple.bride.fullName}`}
+      aria-label={`Open invitation for ${config.couple.groom.fullName} and ${config.couple.bride.fullName}`}
       onClick={handleOpen}
       onPointerMove={handlePointerMove}
       onKeyDown={(e) => {
@@ -325,16 +326,16 @@ export function JharokaIntro({
       className="relative w-full h-[100dvh] flex items-center justify-center overflow-hidden cursor-pointer select-none focus:outline-none"
       style={{
         background:
-          "radial-gradient(circle at 50% 45%, #FCF9F4 0%, var(--bg) 52%, var(--bg-2) 100%)",
+          "radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--surface) 75%, var(--bg)) 0%, var(--bg) 52%, var(--bg-2) 100%)",
       }}
     >
-      {/* Desktop serene sunlit limestone architectural sanctuary surround (non-repeating wings aligned to marble steps) */}
+      {/* Desktop sunlit limestone sanctuary surround (harmonized threshold depth) */}
       <div
         aria-hidden="true"
         className="pointer-events-none hidden sm:block absolute inset-0"
         style={{
           background:
-            "radial-gradient(ellipse 68% 90% at 50% 42%, #FAF5EC 0%, #EFE5D5 55%, #DFD1BC 100%)",
+            "radial-gradient(ellipse 72% 92% at 50% 42%, #FAF5EC 0%, #EDE2D0 56%, #DFD0B9 100%)",
         }}
       >
         {/* Subtle floor horizon strip aligned with the palace threshold step (74.7% down) */}
@@ -342,15 +343,15 @@ export function JharokaIntro({
           className="absolute inset-x-0 bottom-0 h-[25.3%]"
           style={{
             background:
-              "linear-gradient(180deg, rgba(212,196,170,0.52) 0%, #ECE1CF 14%, #F4ECDD 64%, #E3D5BF 100%)",
+              "linear-gradient(180deg, rgba(208,191,164,0.48) 0%, #ECE1CF 14%, #F4ECDD 64%, #E3D5BF 100%)",
             borderTop: "1px solid rgba(179,147,91,0.22)",
           }}
         />
       </div>
 
-      {/* Unified Photorealistic 1364x2048 (2:3) Mughal Floral Palace Portal Stage (zero distortion on tall phones & wide desktops) */}
+      {/* Unified Photorealistic 1364x2048 (2:3) Mughal Floral Palace Portal Stage */}
       <div
-        className="relative h-full shrink-0 aspect-[1364/2048] max-h-[100dvh] overflow-hidden sm:border-x sm:border-[#B3935B]/35 sm:shadow-[0_0_90px_rgba(62,50,35,0.22)]"
+        className="relative h-full shrink-0 aspect-[1364/2048] max-h-[100dvh] overflow-hidden sm:[mask-image:linear-gradient(to_right,transparent_0%,black_4.5%,black_95.5%,transparent_100%)]"
       >
         {/* LAYER 1: Luminous Ivory Floral Sanctuary Behind the Doors (Background Z-Plane) */}
         <motion.div
@@ -401,18 +402,19 @@ export function JharokaIntro({
             ref={doorsStageRef}
             className="relative w-full h-full will-change-transform origin-[50%_56.7%]"
           >
+            {/* Tucked 1-2px behind the foreground arch cutout to eliminate hairline border gaps */}
             <div
               className="absolute flex"
               style={{
-                left: "36.9501%",
-                top: "38.6719%",
-                width: "26.0997%",
-                height: "36.0352%",
+                left: "36.82%",
+                top: "38.52%",
+                width: "26.36%",
+                height: "36.26%",
                 perspective: "1600px",
                 transformStyle: "preserve-3d",
               }}
             >
-              {/* LEFT IVORY DOOR LEAF (Swings INWARD: rotateY +80deg) */}
+              {/* LEFT IVORY DOOR LEAF */}
               <div
                 ref={leftDoorRef}
                 className="relative z-20 w-1/2 h-full origin-left overflow-hidden will-change-transform"
@@ -438,7 +440,7 @@ export function JharokaIntro({
                 />
               </div>
 
-              {/* RIGHT IVORY DOOR LEAF (Swings INWARD: rotateY -80deg) */}
+              {/* RIGHT IVORY DOOR LEAF */}
               <div
                 ref={rightDoorRef}
                 className="relative z-20 w-1/2 h-full origin-right overflow-hidden will-change-transform"
@@ -470,7 +472,7 @@ export function JharokaIntro({
                 className="pointer-events-none absolute bottom-0 inset-x-0 h-2.5 bg-gradient-to-t from-[#3E3223]/22 to-transparent z-30"
               />
 
-              {/* Subtle warm glow behind doors/seam that ignites on click (z-10 behind z-20 doors!) */}
+              {/* Subtle warm glow behind doors/seam that ignites on click */}
               <motion.div
                 ref={starburstRef}
                 aria-hidden="true"
@@ -495,7 +497,7 @@ export function JharokaIntro({
           </div>
         </motion.div>
 
-        {/* LAYER 3: Unified HD Photorealistic Scalloped Ivory Arch & Bulky White Floral Pillars (Foreground Z-Plane) */}
+        {/* LAYER 3: Unified HD Photorealistic Scalloped Ivory Arch & White Floral Pillars (Foreground Z-Plane) */}
         <motion.div
           style={reduced ? undefined : { x: fgShiftX, y: fgShiftY }}
           className="pointer-events-none absolute inset-0 z-20"
@@ -524,7 +526,7 @@ export function JharokaIntro({
         <GoldDust density="low" className="z-30" />
       </div>
 
-      {/* Full-viewport luminous ivory bloom covering portal + desktop wings for seamless Hero handoff */}
+      {/* Full-viewport luminous bloom covering portal + desktop wings for seamless Hero handoff */}
       <div
         ref={bloomRef}
         aria-hidden="true"

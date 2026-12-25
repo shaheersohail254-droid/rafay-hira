@@ -95,8 +95,6 @@ export interface InviteConfig {
     doorRight: string;
   };
   copy: {
-    introPrompt: string;
-    skipIntro: string;
     heroEyebrow: string;
     scrollCue: string;
     ayahEyebrow: string;
@@ -212,8 +210,8 @@ export const invite: InviteConfig = {
     intro: "jharoka",
     music: {
       enabled: true,
-      src: "/audio/canon-instrumental.mp3",
-      title: "Canon in D Major — Pachelbel (Instrumental)",
+      src: "/audio/romance-instrumental.mp3",
+      title: "There is Romance — Kevin MacLeod (Instrumental)",
     },
     countdown: true,
     programme: true,
@@ -229,8 +227,6 @@ export const invite: InviteConfig = {
     doorRight: "/images/door-ivory-right.webp",
   },
   copy: {
-    introPrompt: "Tap to Step Inside",
-    skipIntro: "Skip intro",
     heroEyebrow: "The Nikkah Ceremony",
     scrollCue: "Scroll gently",
     ayahEyebrow: "From the Noble Qur'an",

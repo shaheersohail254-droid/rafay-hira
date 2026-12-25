@@ -76,7 +76,7 @@ export function Programme({ config }: { config: InviteConfig }) {
         const tl = gsap.timeline({
           scrollTrigger: {
             trigger: row,
-            start: "top 82%",
+            start: "top 92%",
             once: true,
           },
         });
@@ -116,7 +116,7 @@ export function Programme({ config }: { config: InviteConfig }) {
 
   return (
     <section ref={sectionRef} className="relative py-16 px-4 sm:px-8">
-      <CinematicReveal className="relative max-w-[440px] sm:max-w-[580px] lg:max-w-[700px] mx-auto">
+      <CinematicReveal className="relative max-w-[440px] sm:max-w-[600px] lg:max-w-[780px] mx-auto">
         <div className="text-center mb-12">
           <RevealText
             as="p"
@@ -136,20 +136,20 @@ export function Programme({ config }: { config: InviteConfig }) {
 
         {/* Vertical Timeline */}
         <div className="relative py-2">
-          {/* Background track */}
+          {/* Background track anchored cleanly between first and last medallion centers */}
           <div
             aria-hidden="true"
-            className="absolute left-1/2 -translate-x-1/2 top-0 bottom-0 w-px bg-[var(--gold)]/20"
+            className="absolute left-1/2 -translate-x-1/2 top-[30px] bottom-[30px] w-px bg-[var(--gold)]/22"
           />
           {/* Scrubbed active gold line */}
           <div
             ref={lineRef}
             aria-hidden="true"
-            className="absolute left-1/2 -translate-x-1/2 top-0 bottom-0 w-[1.5px] origin-top"
+            className="absolute left-1/2 -translate-x-1/2 top-[30px] bottom-[30px] w-[1.5px] origin-top"
             style={{
               transform: "scaleY(0)",
               background:
-                "linear-gradient(180deg, var(--gold-dark), var(--gold-light), var(--gold))",
+                "linear-gradient(180deg, var(--gold), var(--gold-dark), var(--gold))",
             }}
           />
 

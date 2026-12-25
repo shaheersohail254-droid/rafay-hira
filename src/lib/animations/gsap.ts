@@ -17,6 +17,12 @@ export function ensureGsapRegistered() {
   registered = true;
 }
 
+// Register at module load outside any scoped useGSAP context so internal
+// ScrollTrigger helpers (like _resizeDelay) never bind to a transient React scope.
+if (typeof window !== "undefined") {
+  ensureGsapRegistered();
+}
+
 export const EASE = {
   expoOut: "expo.out",
   power4InOut: "power4.inOut",

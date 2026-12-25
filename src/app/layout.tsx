@@ -55,8 +55,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: invite.meta.ogImage,
-        width: 640,
-        height: 853,
+        width: 1200,
+        height: 630,
         alt: invite.meta.title,
       },
     ],

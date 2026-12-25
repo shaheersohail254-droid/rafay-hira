@@ -7,13 +7,13 @@ import { DrawSVG } from "@/components/motion/DrawSVG";
 
 interface PreloaderProps {
   monogram: string;
-  heroImageSrc: string;
+  preloadSrcs: string[];
   onReady?: () => void;
 }
 
 export function Preloader({
   monogram,
-  heroImageSrc,
+  preloadSrcs,
   onReady,
 }: PreloaderProps) {
   const [done, setDone] = useState(false);
@@ -28,29 +28,32 @@ export function Preloader({
       onReady?.();
     };
 
-    // Never block longer than 1.4s
-    const maxTimer = setTimeout(finish, 1400);
+    // Never block longer than 1.5s
+    const maxTimer = setTimeout(finish, 1500);
 
     const fontsPromise =
       typeof document !== "undefined" && document.fonts?.ready
         ? document.fonts.ready.catch(() => {})
         : Promise.resolve();
 
-    const imgPromise = new Promise<void>((resolve) => {
-      const img = new window.Image();
-      img.onload = () => resolve();
-      img.onerror = () => resolve();
-      img.src = heroImageSrc;
-    });
+    const imgPromises = preloadSrcs.map(
+      (src) =>
+        new Promise<void>((resolve) => {
+          const img = new window.Image();
+          img.onload = () => resolve();
+          img.onerror = () => resolve();
+          img.src = src;
+        })
+    );
 
     const minDisplay = new Promise<void>((resolve) => setTimeout(resolve, 680));
 
-    Promise.all([fontsPromise, imgPromise, minDisplay]).then(() => {
+    Promise.all([fontsPromise, ...imgPromises, minDisplay]).then(() => {
       finish();
     });
 
     return () => clearTimeout(maxTimer);
-  }, [heroImageSrc, onReady]);
+  }, [preloadSrcs, onReady]);
 
   return (
     <AnimatePresence>
@@ -76,7 +79,7 @@ export function Preloader({
               className="h-full w-full origin-left"
               style={{
                 background:
-                  "linear-gradient(90deg, var(--gold-dark), var(--gold-light), var(--gold))",
+                  "linear-gradient(90deg, var(--gold-dark), var(--gold), var(--gold-dark))",
               }}
             />
           </div>
