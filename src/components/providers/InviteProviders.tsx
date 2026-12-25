@@ -8,9 +8,12 @@ import React, {
   useRef,
   useState,
 } from "react";
+import Lenis from "lenis";
 import {
   ensureGsapRegistered,
+  gsap,
   ScrollTrigger,
+  prefersReducedMotion,
 } from "@/lib/animations/gsap";
 import { fadeAudioVolume } from "@/lib/audio";
 
@@ -50,28 +53,56 @@ export function InviteProviders({
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const cancelFadeRef = useRef<(() => void) | null>(null);
+  const lenisRef = useRef<Lenis | null>(null);
 
-  // Register GSAP ScrollTrigger once on mount for smooth native scrolling
+  // Register GSAP ScrollTrigger once on mount
   useEffect(() => {
     ensureGsapRegistered();
   }, []);
 
-  // Lock page scroll while intro gate is covering screen
+  // Lock page scroll during intro gate; enable Lenis inertial smooth scrolling once opened
   useEffect(() => {
     if (!isOpened) {
       document.documentElement.style.overflow = "hidden";
       document.body.style.overflow = "hidden";
-    } else {
-      document.documentElement.style.overflow = "";
-      document.body.style.overflow = "";
-      // Refresh ScrollTrigger measurements once layout reveals
-      requestAnimationFrame(() => {
-        ScrollTrigger.refresh();
-      });
+      return () => {
+        document.documentElement.style.overflow = "";
+        document.body.style.overflow = "";
+      };
     }
+
+    document.documentElement.style.overflow = "";
+    document.body.style.overflow = "";
+
+    if (prefersReducedMotion()) {
+      requestAnimationFrame(() => ScrollTrigger.refresh());
+      return;
+    }
+
+    const lenis = new Lenis({
+      lerp: 0.085,
+      smoothWheel: true,
+      wheelMultiplier: 0.92,
+      touchMultiplier: 1.15,
+    });
+    lenisRef.current = lenis;
+
+    lenis.on("scroll", ScrollTrigger.update);
+
+    const onTick = (time: number) => {
+      lenis.raf(time * 1000);
+    };
+    gsap.ticker.add(onTick);
+    gsap.ticker.lagSmoothing(0);
+
+    requestAnimationFrame(() => {
+      ScrollTrigger.refresh();
+    });
+
     return () => {
-      document.documentElement.style.overflow = "";
-      document.body.style.overflow = "";
+      gsap.ticker.remove(onTick);
+      lenis.destroy();
+      lenisRef.current = null;
     };
   }, [isOpened]);
 

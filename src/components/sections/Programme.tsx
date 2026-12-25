@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useRef } from "react";
+import { motion, useReducedMotion } from "motion/react";
 import type { InviteConfig } from "@/config/invite";
 import {
   ensureGsapRegistered,
@@ -10,11 +11,13 @@ import {
   prefersReducedMotion,
 } from "@/lib/animations/gsap";
 import { RevealText } from "@/components/motion/RevealText";
+import { CinematicReveal } from "@/components/motion/CinematicReveal";
 import { ProgrammeLineIcon } from "@/components/ornaments/ProgrammeIcons";
 
 export function Programme({ config }: { config: InviteConfig }) {
   const sectionRef = useRef<HTMLElement>(null);
   const lineRef = useRef<HTMLDivElement>(null);
+  const reducedMotion = useReducedMotion();
 
   const primaryEvent = config.events[0];
   const items = primaryEvent?.programme ?? [];
@@ -113,19 +116,19 @@ export function Programme({ config }: { config: InviteConfig }) {
 
   return (
     <section ref={sectionRef} className="relative py-16 px-4 sm:px-8">
-      <div className="max-w-[440px] sm:max-w-[580px] lg:max-w-[700px] mx-auto">
+      <CinematicReveal className="relative max-w-[440px] sm:max-w-[580px] lg:max-w-[700px] mx-auto">
         <div className="text-center mb-12">
           <RevealText
             as="p"
             split="lines"
-            className="text-[10px] uppercase tracking-[0.32em] text-[var(--gold-dark)] font-semibold mb-2"
+            className="text-[10px] uppercase tracking-[0.32em] text-[var(--gold-dark)] font-bold mb-2"
           >
             {config.copy.programmeEyebrow}
           </RevealText>
           <RevealText
             as="h2"
             split="words"
-            className="font-serif text-[clamp(1.75rem,6vw,2.15rem)] font-semibold text-[var(--ink)]"
+            className="font-serif text-[clamp(1.75rem,6vw,2.15rem)] font-bold text-[var(--ink)]"
           >
             {config.copy.programmeHeading}
           </RevealText>
@@ -166,17 +169,17 @@ export function Programme({ config }: { config: InviteConfig }) {
                   >
                     {isLeft && (
                       <>
-                        <p className="text-[11px] uppercase tracking-[0.2em] text-[var(--gold-dark)] font-semibold">
+                        <p className="text-[11px] uppercase tracking-[0.2em] text-[var(--gold-dark)] font-bold">
                           {item.time}
                         </p>
-                        <p className="text-[17px] text-[var(--ink)] font-semibold mt-0.5">
+                        <p className="text-[17px] text-[var(--ink)] font-bold mt-0.5">
                           {item.title}
                         </p>
                         {config.features.urdu && item.urduTitle && (
                           <p
                             lang="ur"
                             dir="rtl"
-                            className="urdu-script text-sm text-[var(--muted)] mt-0.5"
+                            className="urdu-script text-sm font-bold text-[var(--ink)] mt-0.5"
                           >
                             {item.urduTitle}
                           </p>
@@ -186,9 +189,16 @@ export function Programme({ config }: { config: InviteConfig }) {
                   </div>
 
                   {/* Center Icon Medallion */}
-                  <div className="relative z-10 mx-auto w-11 h-11 rounded-full border border-[var(--gold)]/65 bg-[var(--surface)] shadow-sm flex items-center justify-center">
+                  <motion.div
+                    initial={reducedMotion ? undefined : { scale: 0.72, opacity: 0 }}
+                    whileInView={reducedMotion ? undefined : { scale: 1, opacity: 1 }}
+                    whileHover={reducedMotion ? undefined : { scale: 1.08 }}
+                    viewport={{ once: true, amount: 0.5 }}
+                    transition={{ type: "spring", stiffness: 200, damping: 20 }}
+                    className="relative z-10 mx-auto w-11 h-11 rounded-full border border-[var(--gold)]/65 bg-[var(--surface)] shadow-sm flex items-center justify-center"
+                  >
                     <ProgrammeLineIcon icon={item.icon} className="w-5 h-5" />
-                  </div>
+                  </motion.div>
 
                   {/* Right slot */}
                   <div
@@ -197,17 +207,17 @@ export function Programme({ config }: { config: InviteConfig }) {
                   >
                     {!isLeft && (
                       <>
-                        <p className="text-[11px] uppercase tracking-[0.2em] text-[var(--gold-dark)] font-semibold">
+                        <p className="text-[11px] uppercase tracking-[0.2em] text-[var(--gold-dark)] font-bold">
                           {item.time}
                         </p>
-                        <p className="text-[17px] text-[var(--ink)] font-semibold mt-0.5">
+                        <p className="text-[17px] text-[var(--ink)] font-bold mt-0.5">
                           {item.title}
                         </p>
                         {config.features.urdu && item.urduTitle && (
                           <p
                             lang="ur"
                             dir="rtl"
-                            className="urdu-script text-sm text-[var(--muted)] mt-0.5"
+                            className="urdu-script text-sm font-bold text-[var(--ink)] mt-0.5"
                           >
                             {item.urduTitle}
                           </p>
@@ -220,7 +230,7 @@ export function Programme({ config }: { config: InviteConfig }) {
             })}
           </div>
         </div>
-      </div>
+      </CinematicReveal>
     </section>
   );
 }

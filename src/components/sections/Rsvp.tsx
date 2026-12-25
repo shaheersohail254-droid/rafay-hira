@@ -5,6 +5,7 @@ import type { InviteConfig } from "@/config/invite";
 import { RevealText } from "@/components/motion/RevealText";
 import { DrawSVG } from "@/components/motion/DrawSVG";
 import { MagneticButton } from "@/components/motion/MagneticButton";
+import { PerspectiveCard } from "@/components/motion/PerspectiveCard";
 import { buildWhatsAppDuaUrl } from "@/lib/whatsapp";
 
 export function Rsvp({ config }: { config: InviteConfig }) {
@@ -22,14 +23,15 @@ export function Rsvp({ config }: { config: InviteConfig }) {
     <section className="relative py-16 px-4 sm:px-8">
       <div className="max-w-[440px] sm:max-w-[580px] lg:max-w-[920px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Looking Forward Block */}
-        <div
+        <PerspectiveCard
+          tiltStrength={2.0}
           className="lg:col-span-5 rounded-2xl border border-[var(--gold)]/50 p-6 sm:p-7 text-center shadow-[0_16px_42px_-16px_rgba(61,52,38,0.16)]"
           style={{ backgroundColor: "var(--surface)" }}
         >
           <RevealText
             as="p"
             split="lines"
-            className="text-[11px] uppercase tracking-[0.3em] text-[var(--gold-dark)] font-semibold"
+            className="text-[11px] uppercase tracking-[0.3em] text-[var(--gold-dark)] font-bold"
           >
             {config.rsvp.lookingForwardHeading}
           </RevealText>
@@ -46,7 +48,7 @@ export function Rsvp({ config }: { config: InviteConfig }) {
             </svg>
           </DrawSVG>
 
-          <div className="text-[19px] sm:text-[21px] font-serif font-semibold text-[var(--ink)] leading-relaxed flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
+          <div className="text-[19px] sm:text-[21px] font-serif font-bold text-[var(--ink)] leading-relaxed flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
             {config.lookingForward.map((name, i) => (
               <React.Fragment key={name}>
                 <span className="inline-block whitespace-nowrap">{name}</span>
@@ -62,10 +64,10 @@ export function Rsvp({ config }: { config: InviteConfig }) {
           {/* With Best Compliments */}
           {config.rsvp.compliments.length > 0 && (
             <div className="mt-6 pt-5 border-t border-[var(--gold)]/20">
-              <p className="text-[10px] uppercase tracking-[0.28em] text-[var(--muted)] font-semibold mb-2.5">
+              <p className="text-[10px] uppercase tracking-[0.28em] text-[var(--gold-dark)] font-bold mb-2.5">
                 {config.rsvp.complimentsHeading}
               </p>
-              <div className="space-y-1.5 text-[14px] font-semibold">
+              <div className="space-y-1.5 text-[14px] font-bold">
                 {config.rsvp.compliments.map((person) => (
                   <div
                     key={person.name}
@@ -75,7 +77,7 @@ export function Rsvp({ config }: { config: InviteConfig }) {
                     <span className="text-[var(--gold)]">·</span>
                     <a
                       href={`tel:${person.phone.replace(/[^+\d]/g, "")}`}
-                      className="text-[var(--gold-dark)] font-semibold underline underline-offset-4 decoration-[var(--gold)]/50 hover:decoration-[var(--gold-dark)] transition-colors"
+                      className="text-[var(--gold-dark)] font-bold underline underline-offset-4 decoration-[var(--gold)]/50 hover:decoration-[var(--gold-dark)] transition-colors"
                     >
                       {person.phone}
                     </a>
@@ -84,22 +86,23 @@ export function Rsvp({ config }: { config: InviteConfig }) {
               </div>
             </div>
           )}
-        </div>
+        </PerspectiveCard>
 
         {/* Send Duas via WhatsApp Card */}
-        <div
+        <PerspectiveCard
+          tiltStrength={2.0}
           className="lg:col-span-7 rounded-2xl border border-[var(--gold)]/55 p-6 sm:p-7 shadow-[0_18px_48px_-16px_rgba(61,52,38,0.18)]"
           style={{ backgroundColor: "var(--surface)" }}
         >
-          <div className="text-center mb-6">
+          <div className="relative z-10 text-center mb-6">
             <RevealText
               as="h2"
               split="words"
-              className="font-serif text-[clamp(1.75rem,6vw,2rem)] font-semibold text-[var(--ink)]"
+              className="font-serif text-[clamp(1.75rem,6vw,2rem)] font-bold text-[var(--ink)]"
             >
               {config.rsvp.heading}
             </RevealText>
-            <p className="text-[14px] text-[var(--muted)] italic font-medium mt-1.5">
+            <p className="text-[14.5px] text-[var(--ink)] italic font-bold mt-1.5">
               {config.rsvp.subheading}
             </p>
           </div>
@@ -109,12 +112,12 @@ export function Rsvp({ config }: { config: InviteConfig }) {
               e.preventDefault();
               window.open(waHref, "_blank", "noopener,noreferrer");
             }}
-            className="space-y-4"
+            className="relative z-10 space-y-4"
           >
             <div>
               <label
                 htmlFor="rsvp-name"
-                className="block text-[10px] uppercase tracking-[0.24em] text-[var(--gold-dark)] font-semibold mb-1.5"
+                className="block text-[10px] uppercase tracking-[0.24em] text-[var(--gold-dark)] font-bold mb-1.5"
               >
                 Your Name
               </label>
@@ -125,14 +128,14 @@ export function Rsvp({ config }: { config: InviteConfig }) {
                 onChange={(e) => setGuestName(e.target.value)}
                 placeholder="e.g. Tariq Mahmood & Family"
                 required
-                className="w-full rounded-xl border border-[var(--gold)]/45 bg-[var(--bg)]/65 px-4 py-2.5 text-[15px] text-[var(--ink)] placeholder:text-[var(--muted)]/60 focus:outline-none focus:border-[var(--gold-dark)] transition-colors"
+                className="w-full rounded-xl border border-[var(--gold)]/45 bg-[var(--bg)]/65 px-4 py-2.5 text-[15px] font-bold text-[var(--ink)] placeholder:font-semibold placeholder:text-[var(--muted)]/75 focus:outline-none focus:border-[var(--gold-dark)] transition-colors"
               />
             </div>
 
             <div>
               <label
                 htmlFor="rsvp-note"
-                className="block text-[10px] uppercase tracking-[0.24em] text-[var(--gold-dark)] font-semibold mb-1.5"
+                className="block text-[10px] uppercase tracking-[0.24em] text-[var(--gold-dark)] font-bold mb-1.5"
               >
                 Warm Wishes / Dua
               </label>
@@ -142,7 +145,7 @@ export function Rsvp({ config }: { config: InviteConfig }) {
                 value={note}
                 onChange={(e) => setNote(e.target.value)}
                 placeholder="May Allah bless their union with love, barakah, and peace..."
-                className="w-full rounded-xl border border-[var(--gold)]/45 bg-[var(--bg)]/65 px-4 py-2.5 text-[15px] text-[var(--ink)] placeholder:text-[var(--muted)]/60 focus:outline-none focus:border-[var(--gold-dark)] transition-colors resize-none"
+                className="w-full rounded-xl border border-[var(--gold)]/45 bg-[var(--bg)]/65 px-4 py-2.5 text-[15px] font-bold text-[var(--ink)] placeholder:font-semibold placeholder:text-[var(--muted)]/75 focus:outline-none focus:border-[var(--gold-dark)] transition-colors resize-none"
               />
             </div>
 
@@ -151,13 +154,13 @@ export function Rsvp({ config }: { config: InviteConfig }) {
                 type="submit"
                 variant="primary"
                 fullWidth
-                className="py-3.5 px-6 rounded-full text-[12px] uppercase tracking-[0.24em] font-semibold"
+                className="py-3.5 px-6 rounded-full text-[12px] uppercase tracking-[0.24em] font-bold"
               >
                 {config.rsvp.sendDuasButton}
               </MagneticButton>
             </div>
           </form>
-        </div>
+        </PerspectiveCard>
       </div>
     </section>
   );

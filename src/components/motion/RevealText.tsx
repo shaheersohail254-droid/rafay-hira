@@ -46,7 +46,7 @@ export function RevealText({
   const elRef = useRef<HTMLElement | null>(null);
 
   useGSAP(
-    () => {
+    (_ctx, contextSafe) => {
       ensureGsapRegistered();
       const el = elRef.current;
       if (!el) return;
@@ -83,7 +83,7 @@ export function RevealText({
 
       const run = () => {
         if (cancelled || !elRef.current) return;
-        splitInstance = SplitText.create(el, {
+        splitInstance = SplitText.create(elRef.current, {
           type:
             effectiveSplit === "chars"
               ? "chars,words"
@@ -102,7 +102,6 @@ export function RevealText({
 
         if (!targets || targets.length === 0) return;
 
-        // For RTL words, animate in visual reading order (first word in DOM is rightmost)
         const defaultStagger =
           effectiveSplit === "chars"
             ? 0.045
@@ -127,18 +126,23 @@ export function RevealText({
           scrollTrigger: triggerOnMount
             ? undefined
             : {
-                trigger: el,
+                trigger: elRef.current,
                 start,
                 once: true,
               },
         });
       };
 
-      // Wait for fonts when available so line breaks are accurate
-      if (typeof document !== "undefined" && document.fonts?.ready) {
-        void document.fonts.ready.then(run);
+      const safeRun = contextSafe ? contextSafe(run) : run;
+
+      if (
+        typeof document !== "undefined" &&
+        document.fonts &&
+        document.fonts.status !== "loaded"
+      ) {
+        void document.fonts.ready.then(safeRun);
       } else {
-        run();
+        safeRun();
       }
 
       return () => {
@@ -146,7 +150,7 @@ export function RevealText({
         splitInstance?.revert();
       };
     },
-    { scope: elRef, dependencies: [split, delay, stagger, duration, blur, triggerOnMount, start] }
+    { dependencies: [split, delay, stagger, duration, blur, triggerOnMount, start] }
   );
 
   const Tag = as as React.ElementType;

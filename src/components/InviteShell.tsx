@@ -53,13 +53,21 @@ function InviteViewport({ config }: { config: InviteConfig }) {
         className="relative w-full min-h-[100dvh] overflow-x-clip"
         style={{ backgroundColor: "var(--bg)" }}
       >
-        {/* Continuous 8-Point Geometric Jaali Lattice Across Entire Card */}
+        {/* Whisper-soft 8-Point Geometric Jaali Lattice with Sunlit Architectural Vignette */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-0 opacity-65"
+          className="pointer-events-none absolute inset-0 z-0 opacity-25 [mask-image:radial-gradient(ellipse_at_center,black_35%,transparent_96%)]"
         >
           <JaaliPattern className="w-full h-full" idPrefix="main-card-jaali" />
         </div>
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-[85vh] z-0 opacity-65"
+          style={{
+            background:
+              "radial-gradient(ellipse 80% 55% at 50% 18%, rgba(255,255,255,0.85) 0%, rgba(239,230,216,0.28) 55%, transparent 100%)",
+          }}
+        />
 
         {/* Subtle Paper Grain Overlay (viewport-fixed to avoid full-document blend repaints) */}
         <div
@@ -67,8 +75,8 @@ function InviteViewport({ config }: { config: InviteConfig }) {
           className="pointer-events-none fixed inset-0 z-30 paper-grain"
         />
 
-        {/* Realistic Rose Petals Falling Gently Across Entire Invite */}
-        <Petals fixed density="medium" className="z-20" />
+        {/* Whisper-light Rose Petals Gently Drifting Only After Doors Open */}
+        {isOpened && <Petals fixed density="low" className="z-20" />}
 
         {/* Delicate Perimeter Gold Frame */}
         <div

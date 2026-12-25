@@ -1,6 +1,6 @@
 import type { ThemePresetId } from "./themes";
 
-export type IntroStyle = "jharoka" | "curtain" | "envelope" | "scroll";
+export type IntroStyle = "jharoka";
 export type ProgrammeIcon = "door" | "ring" | "dinner" | "moon";
 
 export interface ProgrammeItem {
@@ -89,8 +89,8 @@ export interface InviteConfig {
   images: {
     heroCouple: string;
     introCourtyard: string;
-    brideVignette: string;
-    floralCorner: string;
+    /** Photographic floral doorway frame with a transparent arched opening. */
+    doorwaySurround: string;
     doorLeft: string;
     doorRight: string;
   };
@@ -122,7 +122,7 @@ export const invite: InviteConfig = {
   meta: {
     title: "Nikkah of Abdul Rafay Abbasi & Hira Faran",
     description:
-      "With the blessings of Allah, Muhammad Jamil Abbasi & Shazia Jamil invite you to the nikkah of Abdul Rafay Abbasi & Hira Faran",
+      "With the blessings of Allah, Faran Tariq & Naveed Faran invite you to the nikkah of Abdul Rafay Abbasi & Hira Faran",
     ogImage: "/og-couple.jpg",
     siteUrl: "https://rafay-hira.vercel.app",
   },
@@ -132,12 +132,12 @@ export const invite: InviteConfig = {
     monogram: "R & H",
   },
   families: {
-    groomParents: "Muhammad Jamil Abbasi",
-    brideParents: "Shazia Jamil",
+    groomParents: "Faran Tariq",
+    brideParents: "Naveed Faran",
     hostLine: "cordially request the honour of your presence at the Nikkah of",
     unionConnector: "with",
   },
-  lookingForward: ["Muhammad Jamil Abbasi", "Shazia Jamil"],
+  lookingForward: ["Faran Tariq", "Naveed Faran"],
   islamic: {
     bismillah: "بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ",
     ayah: {
@@ -198,22 +198,22 @@ export const invite: InviteConfig = {
     lookingForwardHeading: "Looking Forward",
     hostsHeading: "Hosted By",
     complimentsHeading: "With Best Compliments",
-    hosts: ["Muhammad Jamil Abbasi", "Shazia Jamil"],
+    hosts: ["Faran Tariq", "Naveed Faran"],
     compliments: [
-      { name: "Contact ", phone: "+92 300 5144764" }
+      { name: "Contact", phone: "+92 337 7555494" }
     ],
-    whatsappNumber: "923406004007", // Replace with family WhatsApp number
+    whatsappNumber: "923377555494",
     sendDuasButton: "Send Duas",
   },
   theme: {
     preset: "ivory-gold", // "ivory-gold" | "emerald-gold" | "blush-gold" | "maroon-gold" | "midnight-gold"
   },
   features: {
-    intro: "jharoka", // "jharoka" | "curtain" | "envelope" | "scroll"
+    intro: "jharoka",
     music: {
       enabled: true,
-      src: "/audio/bismillah.mp3",
-      title: "Bismillah — Salim-Sulaiman & Kailash Kher",
+      src: "/audio/canon-instrumental.mp3",
+      title: "Canon in D Major — Pachelbel (Instrumental)",
     },
     countdown: true,
     programme: true,
@@ -222,15 +222,14 @@ export const invite: InviteConfig = {
     hashtag: "#RafayWedsHira",
   },
   images: {
-    heroCouple: "/images/hero-couple-v4.webp",
-    introCourtyard: "/images/intro-courtyard.webp",
-    brideVignette: "/images/floral-divider.png",
-    floralCorner: "/images/floral-corner.png",
-    doorLeft: "/images/door-left.webp",
-    doorRight: "/images/door-right.webp",
+    heroCouple: "/images/hero-couple-v7.webp",
+    introCourtyard: "/images/intro-floral-courtyard.webp",
+    doorwaySurround: "/images/doorway-floral-surround.webp",
+    doorLeft: "/images/door-ivory-left.webp",
+    doorRight: "/images/door-ivory-right.webp",
   },
   copy: {
-    introPrompt: "Tap to open the invitation",
+    introPrompt: "Tap to Step Inside",
     skipIntro: "Skip intro",
     heroEyebrow: "The Nikkah Ceremony",
     scrollCue: "Scroll gently",

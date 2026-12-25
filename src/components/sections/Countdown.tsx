@@ -11,6 +11,7 @@ import {
 } from "@/lib/animations/gsap";
 import { FlipDigit } from "@/components/motion/FlipDigit";
 import { RevealText } from "@/components/motion/RevealText";
+import { PerspectiveCard } from "@/components/motion/PerspectiveCard";
 import { Stars } from "@/components/effects/Stars";
 import { Crescent } from "@/components/ornaments/Crescent";
 
@@ -84,12 +85,11 @@ export function Countdown({ config }: { config: InviteConfig }) {
       if (tilesRef.current) {
         gsap.fromTo(
           tilesRef.current.children,
-          { y: 28, opacity: 0, scale: 0.92 },
+          { y: 14, scale: 0.96 },
           {
             y: 0,
-            opacity: 1,
             scale: 1,
-            duration: 0.95,
+            duration: 0.85,
             stagger: 0.08,
             ease: EASE.expoOut,
             scrollTrigger: {
@@ -107,80 +107,136 @@ export function Countdown({ config }: { config: InviteConfig }) {
   if (!config.features.countdown) return null;
 
   return (
-    <section
-      ref={sectionRef}
-      className="relative py-20 px-5 overflow-hidden my-6 rounded-3xl mx-3 border border-[var(--gold)]/35 shadow-[0_24px_64px_rgba(12,10,18,0.28)]"
-      style={{
-        background:
-          "linear-gradient(180deg, var(--night-bg) 0%, var(--night-bg-2) 52%, var(--night-bg) 100%)",
-        color: "var(--night-ink)",
-      }}
-    >
-      {/* Twinkling starfield */}
-      <Stars />
-
-      {/* Subtle night sky zenith glow */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[320px] h-[220px] rounded-full blur-3xl opacity-25"
-        style={{
-          background:
-            "radial-gradient(circle, var(--gold-light), transparent 70%)",
-        }}
-      />
-
-      {/* Drifting Crescent Moon */}
-      <div
-        ref={moonRef}
-        className="relative z-10 flex justify-center mb-4 will-change-transform"
-      >
-        <Crescent className="w-11 h-11 opacity-90" />
-      </div>
-
-      <div className="relative z-10 max-w-[440px] sm:max-w-[600px] lg:max-w-[760px] mx-auto text-center">
-        <RevealText
-          as="p"
-          split="lines"
-          className="text-[10px] uppercase tracking-[0.32em] text-[var(--gold-light)]/90 font-semibold mb-2"
+    <section ref={sectionRef} className="relative py-12 px-4 sm:px-8">
+      <div className="max-w-[440px] sm:max-w-[600px] lg:max-w-[780px] mx-auto">
+        <PerspectiveCard
+          tiltStrength={1.6}
+          sheen={false}
+          className="relative overflow-hidden rounded-3xl border border-[#C5A467]/60 shadow-[0_28px_72px_rgba(12,8,16,0.38)]"
+          style={{
+            background:
+              "radial-gradient(ellipse 80% 55% at 50% 0%, rgba(226,198,141,0.12) 0%, transparent 65%), linear-gradient(180deg, #1E1928 0%, #171320 52%, #120E19 100%)",
+            color: "#FAF6EE",
+          }}
         >
-          {config.copy.countdownEyebrow}
-        </RevealText>
-        <RevealText
-          as="h2"
-          split="words"
-          className="font-serif text-[clamp(1.75rem,6vw,2.15rem)] font-semibold text-[var(--night-ink)] mb-8"
-        >
-          {config.copy.countdownHeading}
-        </RevealText>
+          {/* Twinkling golden starfield across the velvet plum night sky */}
+          <Stars className="opacity-90" />
 
-        {timeLeft?.completed ? (
-          <div className="py-6 px-4 rounded-2xl border border-[var(--gold)]/40 bg-white/5 backdrop-blur-sm">
-            <p className="font-script text-3xl gold-foil-text mb-2">
-              {config.copy.countdownCompleted}
-            </p>
-            <p className="text-sm text-[var(--night-ink)]/80 italic">
-              {config.copy.countdownCompletedSub}
-            </p>
-          </div>
-        ) : (
+          {/* Architectural inner champagne-gold frame & delicate corner stars */}
           <div
-            ref={tilesRef}
-            className="flex items-center justify-center gap-2.5 sm:gap-4 lg:gap-6"
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-3 sm:inset-4 rounded-[18px] border border-[#E6CA8E]/32"
+          />
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute top-[18px] left-[18px] sm:top-6 sm:left-6 text-[10px] text-[#E4C98E]/75 select-none"
           >
-            <FlipDigit
-              value={timeLeft?.days ?? 0}
-              label="Days"
-              pad={timeLeft && timeLeft.days >= 100 ? 3 : 2}
-            />
-            <FlipDigit value={timeLeft?.hours ?? 0} label="Hours" />
-            <FlipDigit value={timeLeft?.minutes ?? 0} label="Mins" />
-            <FlipDigit value={timeLeft?.seconds ?? 0} label="Secs" />
-          </div>
-        )}
+            ✦
+          </span>
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute top-[18px] right-[18px] sm:top-6 sm:right-6 text-[10px] text-[#E4C98E]/75 select-none"
+          >
+            ✦
+          </span>
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute bottom-[18px] left-[18px] sm:bottom-6 sm:left-6 text-[10px] text-[#E4C98E]/75 select-none"
+          >
+            ✦
+          </span>
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute bottom-[18px] right-[18px] sm:bottom-6 sm:right-6 text-[10px] text-[#E4C98E]/75 select-none"
+          >
+            ✦
+          </span>
 
-        <p className="mt-7 text-[11px] uppercase tracking-[0.26em] text-[var(--gold-light)] font-semibold">
-          {config.events[0]?.displayDate}
-        </p>
+          {/* Warm muted zenith glow directly behind the crescent moon */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-20 left-1/2 -translate-x-1/2 w-[360px] h-[220px] rounded-full blur-3xl opacity-80"
+            style={{
+              background:
+                "radial-gradient(circle, rgba(226,196,138,0.22) 0%, rgba(168,136,80,0.08) 48%, transparent 72%)",
+            }}
+          />
+
+          <div className="relative z-10 py-14 sm:py-16 px-6 sm:px-10 max-w-[660px] mx-auto text-center">
+            {/* Drifting Luminous Crescent Moon */}
+            <div
+              ref={moonRef}
+              className="relative z-10 flex justify-center mb-4 will-change-transform drop-shadow-[0_0_14px_rgba(235,206,142,0.4)]"
+            >
+              <Crescent variant="night" className="w-11 h-11" />
+            </div>
+
+            <div className="flex items-center justify-center gap-3 mb-2">
+              <span
+                aria-hidden="true"
+                className="h-px w-6 sm:w-10 bg-gradient-to-r from-transparent to-[#DFC286]/70"
+              />
+              <RevealText
+                as="p"
+                split="lines"
+                className="text-[10.5px] uppercase tracking-[0.32em] text-[#E4C98E] font-bold"
+              >
+                {config.copy.countdownEyebrow}
+              </RevealText>
+              <span
+                aria-hidden="true"
+                className="h-px w-6 sm:w-10 bg-gradient-to-l from-transparent to-[#DFC286]/70"
+              />
+            </div>
+
+            <RevealText
+              as="h2"
+              split="words"
+              className="font-serif text-[clamp(1.85rem,6vw,2.35rem)] font-bold tracking-tight text-[#FAF4E8] mb-9"
+            >
+              {config.copy.countdownHeading}
+            </RevealText>
+
+            {timeLeft?.completed ? (
+              <div className="py-6 px-4 rounded-2xl border border-[#C5A467]/50 bg-[#221C28]/85 backdrop-blur-sm">
+                <p className="font-script text-3xl text-[#F2D99B] mb-2">
+                  {config.copy.countdownCompleted}
+                </p>
+                <p className="text-sm font-bold text-[#E8D7B8] italic">
+                  {config.copy.countdownCompletedSub}
+                </p>
+              </div>
+            ) : (
+              <div
+                ref={tilesRef}
+                className="flex items-center justify-center gap-2 sm:gap-5 lg:gap-6"
+              >
+                <FlipDigit
+                  value={timeLeft?.days ?? 0}
+                  label="Days"
+                  pad={timeLeft && timeLeft.days >= 100 ? 3 : 2}
+                />
+                <FlipDigit value={timeLeft?.hours ?? 0} label="Hours" />
+                <FlipDigit value={timeLeft?.minutes ?? 0} label="Mins" />
+                <FlipDigit value={timeLeft?.seconds ?? 0} label="Secs" />
+              </div>
+            )}
+
+            <div className="mt-8 flex items-center justify-center gap-3">
+              <span
+                aria-hidden="true"
+                className="h-px w-8 sm:w-12 bg-gradient-to-r from-transparent to-[#DFC286]/55"
+              />
+              <p className="text-[11px] uppercase tracking-[0.26em] text-[#E4C98E] font-bold">
+                {config.events[0]?.displayDate}
+              </p>
+              <span
+                aria-hidden="true"
+                className="h-px w-8 sm:w-12 bg-gradient-to-l from-transparent to-[#DFC286]/55"
+              />
+            </div>
+          </div>
+        </PerspectiveCard>
       </div>
     </section>
   );

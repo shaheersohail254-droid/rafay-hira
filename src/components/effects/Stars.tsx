@@ -25,6 +25,14 @@ export function Stars({ className = "" }: { className?: string }) {
     let height = 0;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
+    let starColor = "#B3935B";
+    const readStarColor = () => {
+      const v = getComputedStyle(document.documentElement)
+        .getPropertyValue("--gold")
+        .trim();
+      if (v) starColor = v;
+    };
+
     const resize = () => {
       const parent = canvas.parentElement;
       width = parent ? parent.clientWidth : window.innerWidth;
@@ -32,10 +40,12 @@ export function Stars({ className = "" }: { className?: string }) {
       canvas.width = Math.max(1, Math.floor(width * dpr));
       canvas.height = Math.max(1, Math.floor(height * dpr));
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      readStarColor();
     };
 
     resize();
     window.addEventListener("resize", resize);
+    window.addEventListener("nikkah-theme-change", readStarColor);
 
     const count = window.innerWidth < 640 ? 34 : 52;
     const stars: Star[] = Array.from({ length: count }, () => ({
@@ -62,7 +72,7 @@ export function Stars({ className = "" }: { className?: string }) {
 
     const drawStatic = () => {
       ctx.clearRect(0, 0, width, height);
-      ctx.fillStyle = "#FFF4D6";
+      ctx.fillStyle = starColor;
       for (const s of stars) {
         ctx.globalAlpha = 0.45;
         ctx.beginPath();
@@ -75,6 +85,7 @@ export function Stars({ className = "" }: { className?: string }) {
       drawStatic();
       return () => {
         window.removeEventListener("resize", resize);
+        window.removeEventListener("nikkah-theme-change", readStarColor);
         document.removeEventListener("visibilitychange", onVis);
         io.disconnect();
       };
@@ -86,7 +97,7 @@ export function Stars({ className = "" }: { className?: string }) {
       if (!isVisible || !isTabActive) return;
       t += 1;
       ctx.clearRect(0, 0, width, height);
-      ctx.fillStyle = "#FFF4D6";
+      ctx.fillStyle = starColor;
       for (const s of stars) {
         const alpha = 0.18 + 0.65 * (0.5 + 0.5 * Math.sin(t * s.speed + s.phase));
         ctx.globalAlpha = alpha;
@@ -101,6 +112,7 @@ export function Stars({ className = "" }: { className?: string }) {
     return () => {
       cancelAnimationFrame(rafId);
       window.removeEventListener("resize", resize);
+      window.removeEventListener("nikkah-theme-change", readStarColor);
       document.removeEventListener("visibilitychange", onVis);
       io.disconnect();
     };

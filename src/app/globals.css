@@ -1,22 +1,22 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #faf6ee;
-  --bg-2: #f1e8d8;
-  --surface: #fffdf8;
-  --primary: #7b5421;
-  --accent: #e7a9ae;
-  --gold: #a87e3c;
-  --gold-light: #e8c97a;
-  --gold-dark: #7b5421;
-  --ink: #4a2e10;
-  --muted: #6e491e;
-  --night-bg: #17141f;
-  --night-bg-2: #241e2b;
-  --night-ink: #faf4e8;
-  --petal-1: #e7a9ae;
-  --petal-2: #f4d5d7;
-  --backdrop: #ede2ce;
+  --bg: #fbf8f3;
+  --bg-2: #efe6d8;
+  --surface: #ffffff;
+  --primary: #7e6440;
+  --accent: #e8dec9;
+  --gold: #b3935b;
+  --gold-light: #eadec5;
+  --gold-dark: #6e5227;
+  --ink: #2e2216;
+  --muted: #4a3b28;
+  --night-bg: #191621;
+  --night-bg-2: #221c28;
+  --night-ink: #faf6ee;
+  --petal-1: #f9ebee;
+  --petal-2: #ffffff;
+  --backdrop: #eae0d0;
 }
 
 @theme inline {
@@ -48,7 +48,7 @@ body {
   background-color: var(--bg);
   color: var(--ink);
   font-family: var(--font-cormorant), Georgia, serif;
-  font-weight: 500;
+  font-weight: 600;
   overflow-x: clip;
   min-height: 100dvh;
   text-rendering: optimizeLegibility;
@@ -114,6 +114,19 @@ body {
 }
 
 /* Cotton Paper Grain Overlay */
+/* Feathers the rectangular edges of the photographic doorway frame so the
+   scene dissolves into the ivory page instead of ending in a hard box. */
+.doorway-feather {
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, #000 9%, #000 91%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 6%, #000 90%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0%, #000 9%, #000 91%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 6%, #000 90%, transparent 100%);
+  mask-composite: intersect;
+}
+
 .paper-grain {
   background-image: url("/textures/paper-grain.png");
   background-repeat: repeat;

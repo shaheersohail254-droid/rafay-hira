@@ -1,7 +1,15 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef } from "react";
 import Image from "next/image";
+import {
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+} from "motion/react";
 import type { InviteConfig } from "@/config/invite";
 import { IMAGE_BLURS } from "@/lib/image-blur";
 import { useInviteContext } from "@/components/providers/InviteProviders";
@@ -11,7 +19,6 @@ import {
   SplitText,
   useGSAP,
   EASE,
-  prefersReducedMotion,
 } from "@/lib/animations/gsap";
 import { Divider } from "@/components/ornaments/Divider";
 import { Crescent } from "@/components/ornaments/Crescent";
@@ -24,6 +31,8 @@ interface HeroProps {
 
 export function Hero({ config }: HeroProps) {
   const { isOpened } = useInviteContext();
+  const reduced = useReducedMotion();
+
   const sectionRef = useRef<HTMLElement>(null);
   const bismillahRef = useRef<HTMLParagraphElement>(null);
   const eyebrowRef = useRef<HTMLParagraphElement>(null);
@@ -34,26 +43,43 @@ export function Hero({ config }: HeroProps) {
   const dividerWrapRef = useRef<HTMLDivElement>(null);
   const frameRef = useRef<HTMLDivElement>(null);
   const coupleImgRef = useRef<HTMLDivElement>(null);
-  const fgFloralRef = useRef<HTMLDivElement>(null);
   const scrollCueRef = useRef<HTMLDivElement>(null);
 
-  const [tilt, setTilt] = useState({ x: 0, y: 0 });
+  // Framer Motion spring-damped 3D tilt & scroll depth parallax
+  const pointerX = useMotionValue(0);
+  const pointerY = useMotionValue(0);
+  const springX = useSpring(pointerX, { stiffness: 110, damping: 24 });
+  const springY = useSpring(pointerY, { stiffness: 110, damping: 24 });
 
-  // Mouse parallax on desktop + DeviceOrientation parallax on mobile
+  const frameTiltX = useTransform(springY, [-1, 1], [3.5, -3.5]);
+  const frameTiltY = useTransform(springX, [-1, 1], [-4.5, 4.5]);
+  const frameOffsetX = useTransform(springX, [-1, 1], [6, -6]);
+  const frameOffsetY = useTransform(springY, [-1, 1], [5, -5]);
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end start"],
+  });
+  const smoothScroll = useSpring(scrollYProgress, {
+    stiffness: 130,
+    damping: 26,
+  });
+  const textScrollY = useTransform(smoothScroll, [0, 1], [0, -48]);
+  const frameScrollY = useTransform(smoothScroll, [0, 1], [0, -82]);
+  const frameScrollScale = useTransform(smoothScroll, [0, 1], [1, 0.95]);
+
   useEffect(() => {
-    if (prefersReducedMotion()) return;
+    if (reduced) return;
 
     const handleMouse = (e: MouseEvent) => {
-      const nx = (e.clientX / window.innerWidth - 0.5) * 2;
-      const ny = (e.clientY / window.innerHeight - 0.5) * 2;
-      setTilt({ x: nx * 8, y: ny * 8 });
+      pointerX.set((e.clientX / window.innerWidth - 0.5) * 2);
+      pointerY.set((e.clientY / window.innerHeight - 0.5) * 2);
     };
 
     const handleOrientation = (e: DeviceOrientationEvent) => {
       if (e.gamma == null || e.beta == null) return;
-      const nx = Math.max(-1, Math.min(1, e.gamma / 30));
-      const ny = Math.max(-1, Math.min(1, (e.beta - 45) / 30));
-      setTilt({ x: nx * 10, y: ny * 8 });
+      pointerX.set(Math.max(-1, Math.min(1, e.gamma / 30)));
+      pointerY.set(Math.max(-1, Math.min(1, (e.beta - 45) / 30)));
     };
 
     window.addEventListener("mousemove", handleMouse, { passive: true });
@@ -72,22 +98,21 @@ export function Hero({ config }: HeroProps) {
       window.removeEventListener("mousemove", handleMouse);
       window.removeEventListener("deviceorientation", handleOrientation);
     };
-  }, []);
+  }, [pointerX, pointerY, reduced]);
 
-  // Cinematic Hero Reveal once intro gate opens
+  // Choreographed Hero reveal synchronized with doorway crossfade
   useGSAP(
-    () => {
+    (_ctx, contextSafe) => {
       ensureGsapRegistered();
       if (!isOpened) return;
 
-      const reduced = prefersReducedMotion();
       let splitGroom: SplitText | null = null;
       let splitBride: SplitText | null = null;
       let cancelled = false;
 
       const run = () => {
         if (cancelled) return;
-        const tl = gsap.timeline({ delay: 0.08 });
+        const tl = gsap.timeline({ delay: 0.02 });
 
         if (reduced) {
           tl.fromTo(
@@ -102,7 +127,7 @@ export function Hero({ config }: HeroProps) {
               scrollCueRef.current,
             ].filter(Boolean),
             { opacity: 0 },
-            { opacity: 1, duration: 0.55, stagger: 0.08 }
+            { opacity: 1, duration: 0.55, stagger: 0.07 }
           );
           return;
         }
@@ -118,34 +143,30 @@ export function Hero({ config }: HeroProps) {
             ease: EASE.expoOut,
           }
         )
-          // 2. Eyebrow & host lines
           .fromTo(
             eyebrowRef.current,
-            { y: 16, opacity: 0 },
-            { y: 0, opacity: 1, duration: 0.75, ease: EASE.expoOut },
-            0.15
+            { y: 14, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.72, ease: EASE.expoOut },
+            0.12
           )
           .fromTo(
             hostRef.current,
-            { y: 18, opacity: 0, filter: "blur(5px)" },
+            { y: 16, opacity: 0 },
             {
               y: 0,
               opacity: 1,
-              filter: "blur(0px)",
-              duration: 0.8,
+              duration: 0.78,
               ease: EASE.expoOut,
             },
-            0.25
+            0.2
           );
 
-        // 3. SplitText handwritten-style character stagger for Couple Names
         if (groomRef.current) {
           splitGroom = SplitText.create(groomRef.current, { type: "chars,words" });
           gsap.set(splitGroom.chars, {
             opacity: 0,
             y: 14,
-            rotateZ: -3,
-            filter: "blur(4px)",
+            rotateZ: -2.5,
           });
           tl.to(
             splitGroom.chars,
@@ -153,28 +174,25 @@ export function Hero({ config }: HeroProps) {
               opacity: 1,
               y: 0,
               rotateZ: 0,
-              filter: "blur(0px)",
               duration: 0.72,
-              stagger: 0.022,
+              stagger: 0.02,
               ease: EASE.expoOut,
-              clearProps: "filter",
             },
-            0.38
+            0.32
           );
         }
 
         if (ampRef.current) {
           tl.fromTo(
             ampRef.current,
-            { scale: 0.7, opacity: 0, filter: "blur(6px)" },
+            { scale: 0.72, opacity: 0 },
             {
               scale: 1,
               opacity: 1,
-              filter: "blur(0px)",
-              duration: 0.65,
+              duration: 0.62,
               ease: EASE.expoOut,
             },
-            0.62
+            0.56
           );
         }
 
@@ -183,8 +201,7 @@ export function Hero({ config }: HeroProps) {
           gsap.set(splitBride.chars, {
             opacity: 0,
             y: 14,
-            rotateZ: -3,
-            filter: "blur(4px)",
+            rotateZ: -2.5,
           });
           tl.to(
             splitBride.chars,
@@ -192,17 +209,14 @@ export function Hero({ config }: HeroProps) {
               opacity: 1,
               y: 0,
               rotateZ: 0,
-              filter: "blur(0px)",
               duration: 0.72,
-              stagger: 0.024,
+              stagger: 0.022,
               ease: EASE.expoOut,
-              clearProps: "filter",
             },
-            0.72
+            0.66
           );
         }
 
-        // 4. Divider draws outward from center
         if (dividerWrapRef.current) {
           const paths = dividerWrapRef.current.querySelectorAll('[data-draw="true"]');
           if (paths.length) {
@@ -215,31 +229,29 @@ export function Hero({ config }: HeroProps) {
                 stagger: 0.05,
                 ease: EASE.power4InOut,
               },
-              0.85
+              0.78
             );
           }
         }
 
-        // 5. Arch illustration frame rises + Ken Burns gentle drift
         tl.fromTo(
           frameRef.current,
-          { y: 28, opacity: 0, scale: 0.96 },
-          { y: 0, opacity: 1, scale: 1, duration: 1.05, ease: EASE.expoOut },
-          0.65
+          { y: 24, opacity: 0, scale: 0.96 },
+          { y: 0, opacity: 1, scale: 1, duration: 1.0, ease: EASE.expoOut },
+          0.42
         ).fromTo(
           scrollCueRef.current,
           { opacity: 0, y: 12 },
           { opacity: 1, y: 0, duration: 0.7, ease: EASE.expoOut },
-          1.15
+          1.05
         );
 
-        // Slow Ken Burns continuous drift on couple artwork
         if (coupleImgRef.current) {
           gsap.fromTo(
             coupleImgRef.current,
             { scale: 1.0 },
             {
-              scale: 1.075,
+              scale: 1.07,
               duration: 16,
               repeat: -1,
               yoyo: true,
@@ -249,10 +261,16 @@ export function Hero({ config }: HeroProps) {
         }
       };
 
-      if (typeof document !== "undefined" && document.fonts?.ready) {
-        void document.fonts.ready.then(run);
+      const safeRun = contextSafe ? contextSafe(run) : run;
+
+      if (
+        typeof document !== "undefined" &&
+        document.fonts &&
+        document.fonts.status !== "loaded"
+      ) {
+        void document.fonts.ready.then(safeRun);
       } else {
-        run();
+        safeRun();
       }
 
       return () => {
@@ -261,7 +279,7 @@ export function Hero({ config }: HeroProps) {
         splitBride?.revert();
       };
     },
-    { scope: sectionRef, dependencies: [isOpened] }
+    { scope: sectionRef, dependencies: [isOpened, reduced] }
   );
 
   return (
@@ -273,36 +291,13 @@ export function Hero({ config }: HeroProps) {
       <LightRays intensity="soft" />
       <GoldDust density="medium" />
 
-      {/* Top Foreground Sleek Pink & White Rose Corner Accents with Tilt Parallax */}
-      <div
-        ref={fgFloralRef}
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 z-20 flex justify-between transition-transform duration-300 ease-out"
-        style={{
-          transform: `translate3d(${tilt.x * 0.45}px, ${tilt.y * 0.45}px, 0)`,
-        }}
-      >
-        <Image
-          src={config.images.floralCorner}
-          alt=""
-          width={160}
-          height={160}
-          className="w-24 min-[375px]:w-28 sm:w-36 md:w-44 lg:w-52 h-auto opacity-90 -translate-x-1 -translate-y-1"
-        />
-        <Image
-          src={config.images.floralCorner}
-          alt=""
-          width={160}
-          height={160}
-          className="w-24 min-[375px]:w-28 sm:w-36 md:w-44 lg:w-52 h-auto opacity-90 scale-x-[-1] translate-x-1 -translate-y-1"
-        />
-      </div>
-
       {/* Main Responsive Hero Grid: Stacked on Mobile, Full-Viewport Editorial 2-Column on Desktop */}
       <div className="relative z-10 w-full max-w-6xl mx-auto my-auto grid grid-cols-1 lg:grid-cols-12 items-center gap-6 lg:gap-10 pt-2">
-        {/* Main Typography Block */}
-        <div className="lg:col-span-6 w-full flex flex-col items-center text-center">
-          {/* Bismillah */}
+        {/* Main Typography Block with Scroll Depth Layering */}
+        <motion.div
+          style={reduced ? undefined : { y: textScrollY }}
+          className="lg:col-span-6 w-full flex flex-col items-center text-center will-change-transform"
+        >
           <p
             ref={bismillahRef}
             lang="ar"
@@ -312,28 +307,25 @@ export function Hero({ config }: HeroProps) {
             {config.islamic.bismillah}
           </p>
 
-          {/* Eyebrow */}
           <p
             ref={eyebrowRef}
-            className="text-[11px] sm:text-[12px] uppercase tracking-[0.32em] text-[var(--gold-dark)] font-semibold mb-3 sm:mb-4 opacity-0"
+            className="text-[11px] sm:text-[12px] uppercase tracking-[0.32em] text-[var(--gold-dark)] font-bold mb-3 sm:mb-4 opacity-0"
           >
             {config.copy.heroEyebrow}
           </p>
 
-          {/* Families Host Line */}
           <div
             ref={hostRef}
-            className="max-w-[420px] text-[15px] sm:text-[16px] leading-relaxed text-[var(--muted)] mb-4 sm:mb-5 opacity-0"
+            className="max-w-[420px] text-[15px] sm:text-[16px] leading-relaxed text-[var(--ink)] mb-4 sm:mb-5 opacity-0"
           >
-            <p className="font-semibold text-[var(--ink)] tracking-wide">
+            <p className="font-bold text-[var(--ink)] tracking-wide">
               {config.families.groomParents}{" "}
               <span className="gold-foil-static italic mx-1">&amp;</span>{" "}
               {config.families.brideParents}
             </p>
-            <p className="italic font-medium mt-1">{config.families.hostLine}</p>
+            <p className="italic font-bold text-[var(--muted)] mt-1">{config.families.hostLine}</p>
           </div>
 
-          {/* Couple Names — Script Hero Moment */}
           <div className="w-full px-1 flex flex-col items-center">
             <h1
               ref={groomRef}
@@ -361,74 +353,70 @@ export function Hero({ config }: HeroProps) {
             )}
           </div>
 
-          {/* Urdu welcome line if enabled */}
           {config.features.urdu && (
             <p
               lang="ur"
               dir="rtl"
-              className="urdu-script text-base text-[var(--muted)] mt-2"
+              className="urdu-script text-base font-bold text-[var(--ink)] mt-2"
             >
               {config.copy.urduWelcome}
             </p>
           )}
 
-          {/* Center-outward Gold Divider */}
           <div ref={dividerWrapRef} className="mt-4 mb-2 lg:mb-4">
             <Divider variant="diamond" idPrefix="hero-div" />
           </div>
-        </div>
+        </motion.div>
 
-        {/* Arch-Framed Custom Watercolour Couple Illustration */}
-        <div
-          ref={frameRef}
-          className="lg:col-span-6 relative z-10 w-full max-w-[min(84vw,360px)] sm:max-w-[390px] lg:max-w-[min(32vw,45dvh,380px)] mx-auto opacity-0"
-          style={{
-            transform: `translate3d(${tilt.x * -0.55}px, ${tilt.y * -0.45}px, 0)`,
-            transition: "transform 0.35s cubic-bezier(0.22,1,0.36,1)",
-          }}
+        {/* Seamless Borderless Nikkah Floral Arch Scene Blending Directly Into Invite Canvas */}
+        <motion.div
+          style={
+            reduced
+              ? undefined
+              : {
+                  y: frameScrollY,
+                  scale: frameScrollScale,
+                  x: frameOffsetX,
+                  transformPerspective: 1200,
+                  rotateX: frameTiltX,
+                  rotateY: frameTiltY,
+                }
+          }
+          className="lg:col-span-6 relative z-10 w-full max-w-[min(92vw,410px)] sm:max-w-[440px] lg:max-w-[min(36vw,54dvh,460px)] mx-auto will-change-transform"
         >
-          <div
-            className="relative p-[7px] rounded-t-[180px] rounded-b-2xl shadow-[0_20px_56px_-18px_rgba(61,52,38,0.32)]"
-            style={{
-              background:
-                "linear-gradient(155deg, var(--gold-light) 0%, var(--gold) 45%, var(--gold-dark) 100%)",
-            }}
+          <motion.div
+            style={reduced ? undefined : { y: frameOffsetY }}
+            ref={frameRef}
+            className="opacity-0"
           >
-            <div className="relative aspect-[3/4] w-full rounded-t-[174px] rounded-b-xl overflow-hidden bg-[var(--bg-2)]">
-              <div ref={coupleImgRef} className="relative w-full h-full will-change-transform">
-                <Image
-                  src={config.images.heroCouple}
-                  alt={`Hand-painted watercolour illustration of ${config.couple.groom.fullName} and ${config.couple.bride.fullName} walking toward a Mughal arch`}
-                  fill
-                  priority
-                  sizes="(max-width: 640px) 84vw, (max-width: 1024px) 390px, 400px"
-                  placeholder="blur"
-                  blurDataURL={IMAGE_BLURS.heroCouple}
-                  className="object-cover"
-                />
-              </div>
-
-              {/* Subtle warm inner edge vignette */}
+            <div className="relative aspect-[3/4] w-full">
+              {/* Soft warm sunlit ivory aura behind the arch so edges become one with #FBF8F3 */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0"
-                style={{
-                  boxShadow: "inset 0 0 42px rgba(61,52,38,0.16)",
-                }}
-              />
-
-              {/* Soft shimmering embroidery light glaze */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 opacity-25 mix-blend-soft-light"
+                className="pointer-events-none absolute -inset-6 rounded-full blur-2xl opacity-75"
                 style={{
                   background:
-                    "radial-gradient(circle at 58% 64%, var(--gold-light), transparent 55%)",
+                    "radial-gradient(ellipse at center, rgba(251,248,243,0.95) 0%, rgba(251,248,243,0.55) 55%, transparent 80%)",
                 }}
               />
+              <div
+                ref={coupleImgRef}
+                className="relative w-full h-full will-change-transform"
+              >
+                <Image
+                  src={config.images.heroCouple}
+                  alt={`${config.couple.groom.fullName} and ${config.couple.bride.fullName} seated opposite each other across a white floral Nikkah arch`}
+                  fill
+                  priority
+                  unoptimized
+                  placeholder="blur"
+                  blurDataURL={IMAGE_BLURS.heroCouple}
+                  className="object-contain"
+                />
+              </div>
             </div>
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
       </div>
 
       {/* Scroll Cue */}

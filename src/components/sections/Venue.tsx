@@ -10,6 +10,7 @@ import {
 } from "@/lib/animations/gsap";
 import { RevealText } from "@/components/motion/RevealText";
 import { MagneticButton } from "@/components/motion/MagneticButton";
+import { PerspectiveCard } from "@/components/motion/PerspectiveCard";
 import { buildGoogleCalendarUrl } from "@/lib/calendar";
 
 export function Venue({ config }: { config: InviteConfig }) {
@@ -76,24 +77,26 @@ export function Venue({ config }: { config: InviteConfig }) {
           <RevealText
             as="p"
             split="lines"
-            className="text-[10px] uppercase tracking-[0.32em] text-[var(--gold-dark)] font-semibold mb-2"
+            className="text-[10px] uppercase tracking-[0.32em] text-[var(--gold-dark)] font-bold mb-2"
           >
             {config.copy.venueEyebrow}
           </RevealText>
           <RevealText
             as="h2"
             split="words"
-            className="font-serif text-[clamp(1.75rem,6vw,2.15rem)] font-semibold text-[var(--ink)]"
+            className="font-serif text-[clamp(1.75rem,6vw,2.15rem)] font-bold text-[var(--ink)]"
           >
             {config.copy.venueHeading}
           </RevealText>
         </div>
 
-        {/* Stylised Illustrated Map Card */}
-        <div
-          className="relative rounded-2xl border border-[var(--gold)]/55 overflow-hidden shadow-[0_18px_48px_-16px_rgba(61,52,38,0.18)] flex flex-col lg:flex-row"
+        {/* Stylised Illustrated Map Card with 3D Perspective */}
+        <PerspectiveCard
+          tiltStrength={2.2}
+          className="relative rounded-2xl border border-[var(--gold)]/55 overflow-hidden shadow-[0_18px_48px_-16px_rgba(61,52,38,0.18)]"
           style={{ backgroundColor: "var(--surface)" }}
         >
+        <div className="flex flex-col lg:flex-row">
           {/* Illustrated Cartographic Lattice Header */}
           <div
             className="relative h-44 sm:h-52 lg:h-auto lg:min-h-[300px] lg:w-1/2 overflow-hidden border-b lg:border-b-0 lg:border-r border-[var(--gold)]/30 flex items-center justify-center"
@@ -161,16 +164,16 @@ export function Venue({ config }: { config: InviteConfig }) {
           </div>
 
           {/* Venue Details & Action Buttons */}
-          <div className="p-6 sm:p-8 lg:w-1/2 flex flex-col justify-center text-center">
-            <h3 className="font-serif text-2xl font-semibold text-[var(--ink)]">
+          <div className="relative z-10 p-6 sm:p-8 pb-8 sm:pb-10 lg:w-1/2 flex flex-col justify-center text-center">
+            <h3 className="font-serif text-2xl font-bold text-[var(--ink)]">
               {event.venue.name}
             </h3>
             {event.venue.address && (
-              <p className="text-[14px] text-[var(--muted)] italic font-medium mt-1">
+              <p className="text-[14px] text-[var(--ink)] italic font-bold mt-1">
                 {event.venue.address}
               </p>
             )}
-            <p className="text-[12px] uppercase tracking-[0.22em] text-[var(--gold-dark)] mt-2.5 font-semibold">
+            <p className="text-[12px] uppercase tracking-[0.22em] text-[var(--gold-dark)] mt-2.5 font-bold">
               {event.displayDate} · {event.displayTime}
             </p>
 
@@ -181,7 +184,7 @@ export function Venue({ config }: { config: InviteConfig }) {
                 rel="noopener noreferrer"
                 variant="primary"
                 fullWidth
-                className="py-3.5 px-6 rounded-full text-[12px] uppercase tracking-[0.24em] font-semibold"
+                className="py-3.5 px-6 rounded-full text-[12px] uppercase tracking-[0.24em] font-bold"
               >
                 <svg
                   width="14"
@@ -204,7 +207,7 @@ export function Venue({ config }: { config: InviteConfig }) {
                 rel="noopener noreferrer"
                 variant="outline"
                 fullWidth
-                className="py-3 px-6 rounded-full text-[11.5px] uppercase tracking-[0.22em] font-semibold"
+                className="py-3 px-6 rounded-full text-[11.5px] uppercase tracking-[0.22em] font-bold"
               >
                 <svg
                   width="14"
@@ -223,6 +226,7 @@ export function Venue({ config }: { config: InviteConfig }) {
             </div>
           </div>
         </div>
+        </PerspectiveCard>
       </div>
     </section>
   );

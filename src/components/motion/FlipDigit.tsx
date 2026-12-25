@@ -24,25 +24,47 @@ export function FlipDigit({ value, label, pad = 2 }: FlipDigitProps) {
   }, [formatted, prev]);
 
   return (
-    <div className="flex flex-col items-center gap-2">
+    <div className="flex flex-col items-center gap-2.5">
       <div
-        className="relative w-[60px] min-[375px]:w-[68px] sm:w-[82px] md:w-[94px] h-[74px] min-[375px]:h-[82px] sm:h-[96px] md:h-[110px] rounded-t-[34px] md:rounded-t-[44px] rounded-b-xl border border-[var(--gold)]/45 overflow-hidden shadow-[0_10px_28px_rgba(0,0,0,0.35)]"
+        className="relative w-[58px] min-[375px]:w-[66px] sm:w-[88px] md:w-[100px] h-[72px] min-[375px]:h-[82px] sm:h-[104px] md:h-[118px] rounded-t-[34px] md:rounded-t-[48px] rounded-b-xl border border-[#C8A86B]/65 overflow-hidden shadow-[0_18px_38px_-10px_rgba(6,4,10,0.72),inset_0_1px_0_rgba(255,244,218,0.16)]"
         style={{
           background:
-            "linear-gradient(180deg, rgba(255,248,232,0.12) 0%, rgba(255,248,232,0.04) 49%, rgba(12,10,18,0.35) 50%, rgba(255,248,232,0.07) 100%)",
+            "linear-gradient(180deg, #3B3242 0%, #2D2535 49%, #201927 50%, #261E2F 100%)",
           perspective: "480px",
         }}
       >
-        {/* Split-flap middle hinge line */}
+        {/* Curved top glass cabochon moonlight sheen */}
         <div
           aria-hidden="true"
-          className="absolute inset-x-0 top-1/2 h-px bg-[var(--gold)]/30 z-20"
+          className="pointer-events-none absolute inset-x-0 top-0 h-1/2 rounded-t-[38px] md:rounded-t-[48px]"
+          style={{
+            background:
+              "linear-gradient(180deg, rgba(255,248,230,0.10) 0%, rgba(255,248,230,0.02) 65%, transparent 100%)",
+          }}
         />
 
-        {/* Subtle inner gold arch hairline */}
+        {/* Delicate inner champagne-gold arch frame */}
         <div
           aria-hidden="true"
-          className="absolute inset-1 rounded-t-[30px] rounded-b-lg border border-[var(--gold-light)]/20 pointer-events-none z-20"
+          className="absolute inset-1 rounded-t-[34px] md:rounded-t-[44px] rounded-b-lg border border-[#E6CA8E]/28 pointer-events-none z-20"
+        />
+
+        {/* Split-flap middle hinge crease and brass side notches */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 top-1/2 h-px bg-black/45 z-20"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 top-[calc(50%+1px)] h-px bg-[#E6CA8E]/20 z-20"
+        />
+        <span
+          aria-hidden="true"
+          className="absolute left-0 top-1/2 -translate-y-1/2 w-[3px] h-2.5 rounded-r-sm bg-[#D8B878]/60 z-20"
+        />
+        <span
+          aria-hidden="true"
+          className="absolute right-0 top-1/2 -translate-y-1/2 w-[3px] h-2.5 rounded-l-sm bg-[#D8B878]/60 z-20"
         />
 
         <div className="relative w-full h-full flex items-center justify-center">
@@ -53,8 +75,17 @@ export function FlipDigit({ value, label, pad = 2 }: FlipDigitProps) {
               animate={{ rotateX: 0, opacity: 1, y: 0 }}
               exit={{ rotateX: 72, opacity: 0, y: 6 }}
               transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
-              style={{ transformOrigin: "50% 50%", backfaceVisibility: "hidden" }}
-              className="font-serif text-[32px] md:text-[38px] font-semibold tracking-wider gold-foil-static tabular-nums leading-none pt-1"
+              style={{
+                transformOrigin: "50% 50%",
+                backfaceVisibility: "hidden",
+                backgroundImage:
+                  "linear-gradient(180deg, #FDF4DE 0%, #EAD090 54%, #C29952 100%)",
+                WebkitBackgroundClip: "text",
+                backgroundClip: "text",
+                color: "transparent",
+                WebkitTextFillColor: "transparent",
+              }}
+              className="font-serif text-[34px] md:text-[42px] font-bold tracking-wider tabular-nums leading-none pt-1 drop-shadow-[0_2px_4px_rgba(6,4,10,0.6)]"
             >
               {formatted}
             </motion.span>
@@ -62,7 +93,7 @@ export function FlipDigit({ value, label, pad = 2 }: FlipDigitProps) {
         </div>
       </div>
 
-      <span className="text-[10px] uppercase tracking-[0.26em] text-[var(--gold-light)]/90 font-semibold">
+      <span className="text-[11px] uppercase tracking-[0.26em] text-[#E4C98E] font-bold">
         {label}
       </span>
     </div>

@@ -29,6 +29,7 @@ interface Petal {
 
 interface PetalPalette {
   base: string;
+  mid: string;
   tip: string;
   edge: string;
 }
@@ -49,9 +50,9 @@ export function Petals({
 
     const isMobile = window.innerWidth < 640;
     const baseCount =
-      density === "low" ? 16 : density === "high" ? 44 : 34;
+      density === "low" ? 12 : density === "high" ? 24 : 16;
     const count = isMobile
-      ? Math.min(20, Math.round(baseCount * 0.6))
+      ? Math.min(10, Math.round(baseCount * 0.65))
       : baseCount;
 
     let width = 0;
@@ -60,15 +61,15 @@ export function Petals({
 
     const readPalette = (): PetalPalette[] => {
       const style = getComputedStyle(document.documentElement);
-      const p1 = style.getPropertyValue("--petal-1").trim() || "#E498A5";
-      const p2 = style.getPropertyValue("--petal-2").trim() || "#FAF0EE";
+      const p1 = style.getPropertyValue("--petal-1").trim() || "#F9EBEE";
+      const p2 = style.getPropertyValue("--petal-2").trim() || "#FFFFFF";
       return [
-        // Primary petal tone -> soft blend into secondary petal highlight
-        { base: p1, tip: p2, edge: p1 },
-        // Secondary rose-ivory tone
-        { base: p2, tip: "#FFFFFF", edge: p1 },
-        // Warm mid-blend petal
-        { base: p1, tip: "#FCE8EB", edge: p2 },
+        // Pure bridal white petal with subtle ivory shadow edge
+        { base: "#F4F0EA", mid: "#FCFBF9", tip: p2, edge: "#D8CFC4" },
+        // Barely-there porcelain whisper blush rose petal
+        { base: "#F3DFE3", mid: p1, tip: "#FFFFFF", edge: "#D9C1C6" },
+        // Translucent white garden rose petal with softest blush-cream undertone
+        { base: "#F6E7EA", mid: "#FDF8F9", tip: p2, edge: "#DECBD0" },
       ];
     };
 
@@ -99,7 +100,7 @@ export function Petals({
         y: initial ? Math.random() * height : -20 - Math.random() * 140,
         vx: (Math.random() - 0.42) * 0.38 * depth,
         vy: (0.45 + Math.random() * 0.7) * depth,
-        size: (6 + Math.random() * 6) * depth,
+        size: (8 + Math.random() * 6.5) * depth,
         rot: Math.random() * Math.PI * 2,
         vRot: (Math.random() - 0.5) * 0.018,
         swayPhase: Math.random() * Math.PI * 2,
@@ -107,7 +108,7 @@ export function Petals({
         swayAmp: (0.35 + Math.random() * 0.55) * depth,
         flutterPhase: Math.random() * Math.PI * 2,
         flutterSpeed: 0.018 + Math.random() * 0.025,
-        opacity: Math.min(0.74, 0.36 + Math.random() * 0.32 * depth),
+        opacity: Math.min(0.84, 0.56 + Math.random() * 0.24 * depth),
         colorIndex: Math.floor(Math.random() * 3),
         shapeVariant: Math.random() < 0.5 ? 1 : -1,
       };
@@ -165,10 +166,16 @@ export function Petals({
         ctx.scale(tilt, 1);
         ctx.globalAlpha = p.opacity;
 
-        // Soft directional gradient matching watercolor rose petals
-        const grad = ctx.createLinearGradient(0, s * 0.8, 0, -s);
+        // Delicate drop shadow lifts whisper-light white & blush petals softly off light pages
+        ctx.shadowColor = "rgba(92, 74, 70, 0.16)";
+        ctx.shadowBlur = 3.5;
+        ctx.shadowOffsetX = 0.7;
+        ctx.shadowOffsetY = 1.4;
+
+        // Three-stop warm botanical gradient across the cupped petal
+        const grad = ctx.createLinearGradient(0, s * 0.85, 0, -s);
         grad.addColorStop(0, pal.base);
-        grad.addColorStop(0.6, pal.tip);
+        grad.addColorStop(0.55, pal.mid);
         grad.addColorStop(1, pal.tip);
         ctx.fillStyle = grad;
 
@@ -196,11 +203,26 @@ export function Petals({
         ctx.closePath();
         ctx.fill();
 
-        // Whisper-thin rose petal rim highlight for realism
+        // Crisp warm bronze-beige petal contour (without duplicating shadow blur)
+        ctx.shadowColor = "transparent";
+        ctx.shadowBlur = 0;
+        ctx.shadowOffsetX = 0;
+        ctx.shadowOffsetY = 0;
         ctx.strokeStyle = pal.edge;
-        ctx.lineWidth = 0.45;
-        ctx.globalAlpha = p.opacity * 0.45;
+        ctx.lineWidth = 0.7;
+        ctx.globalAlpha = Math.min(1, p.opacity * 0.58);
         ctx.stroke();
+
+        // Delicate petal center crease for realistic volume on medium/large petals
+        if (s > 7.5) {
+          ctx.beginPath();
+          ctx.moveTo(0, s * 0.65);
+          ctx.quadraticCurveTo(s * 0.16 * dir, 0, s * 0.04 * dir, -s * 0.62);
+          ctx.strokeStyle = pal.base;
+          ctx.lineWidth = 0.6;
+          ctx.globalAlpha = p.opacity * 0.48;
+          ctx.stroke();
+        }
 
         ctx.restore();
       }
