@@ -210,8 +210,8 @@ export const invite: InviteConfig = {
     intro: "jharoka",
     music: {
       enabled: true,
-      src: "/audio/romance-instrumental.mp3",
-      title: "There is Romance — Kevin MacLeod (Instrumental)",
+      src: "/audio/a-thousand-years-intro.mp3",
+      title: "Christina Perri — A Thousand Years",
     },
     countdown: true,
     programme: true,

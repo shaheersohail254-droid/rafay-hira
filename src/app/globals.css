@@ -31,9 +31,9 @@
   --color-ink: var(--ink);
   --color-muted: var(--muted);
   --font-serif: var(--font-cormorant), Georgia, serif;
-  --font-script: var(--font-script), "Great Vibes", cursive;
+  --font-script: var(--font-great-vibes), "Great Vibes", cursive;
   --font-arabic: var(--font-amiri), "Amiri", serif;
-  --font-urdu: var(--font-urdu), "Noto Nastaliq Urdu", serif;
+  --font-urdu: var(--font-noto-urdu), "Noto Nastaliq Urdu", serif;
 }
 
 html {
@@ -133,7 +133,7 @@ body {
 }
 
 .urdu-script {
-  font-family: var(--font-urdu), var(--font-amiri), serif;
+  font-family: var(--font-noto-urdu), var(--font-amiri), serif;
   direction: rtl;
   unicode-bidi: isolate;
   letter-spacing: 0 !important;

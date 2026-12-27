@@ -1,40 +1,66 @@
 import type { Metadata, Viewport } from "next";
-import {
-  Great_Vibes,
-  Cormorant_Garamond,
-  Amiri,
-  Noto_Nastaliq_Urdu,
-} from "next/font/google";
+import localFont from "next/font/local";
 import { invite } from "@/config/invite";
 import { getThemeCssVars, THEME_PRESETS } from "@/config/themes";
 import "./globals.css";
 
-const greatVibes = Great_Vibes({
+const greatVibes = localFont({
+  src: "../fonts/GreatVibes-latin-normal-400.woff2",
   weight: "400",
-  subsets: ["latin"],
-  variable: "--font-script",
+  style: "normal",
+  variable: "--font-great-vibes",
   display: "swap",
 });
 
-const cormorant = Cormorant_Garamond({
-  weight: ["300", "400", "500", "600", "700"],
-  style: ["normal", "italic"],
-  subsets: ["latin"],
+const cormorant = localFont({
+  src: [
+    {
+      path: "../fonts/CormorantGaramond-latin-normal-300-700.woff2",
+      weight: "300 700",
+      style: "normal",
+    },
+    {
+      path: "../fonts/CormorantGaramond-latin-italic-300-700.woff2",
+      weight: "300 700",
+      style: "italic",
+    },
+  ],
   variable: "--font-cormorant",
   display: "swap",
 });
 
-const amiri = Amiri({
-  weight: ["400", "700"],
-  subsets: ["arabic", "latin"],
+const amiri = localFont({
+  src: [
+    {
+      path: "../fonts/Amiri-arabic-normal-400.woff2",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "../fonts/Amiri-latin-normal-400.woff2",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "../fonts/Amiri-arabic-normal-700.woff2",
+      weight: "700",
+      style: "normal",
+    },
+    {
+      path: "../fonts/Amiri-latin-normal-700.woff2",
+      weight: "700",
+      style: "normal",
+    },
+  ],
   variable: "--font-amiri",
   display: "swap",
 });
 
-const notoUrdu = Noto_Nastaliq_Urdu({
-  weight: ["400", "600"],
-  subsets: ["arabic"],
-  variable: "--font-urdu",
+const notoUrdu = localFont({
+  src: "../fonts/NotoNastaliqUrdu-arabic-normal-400-700.woff2",
+  weight: "400 700",
+  style: "normal",
+  variable: "--font-noto-urdu",
   display: "swap",
 });
 
