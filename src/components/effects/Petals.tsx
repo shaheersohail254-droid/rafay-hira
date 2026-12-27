@@ -50,9 +50,9 @@ export function Petals({
 
     const isMobile = window.innerWidth < 640;
     const baseCount =
-      density === "low" ? 12 : density === "high" ? 24 : 16;
+      density === "low" ? 18 : density === "high" ? 34 : 26;
     const count = isMobile
-      ? Math.min(10, Math.round(baseCount * 0.65))
+      ? Math.min(22, Math.round(baseCount * 0.68))
       : baseCount;
 
     let width = 0;

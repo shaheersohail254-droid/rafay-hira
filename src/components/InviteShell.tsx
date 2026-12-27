@@ -86,8 +86,8 @@ function InviteViewport({ config }: { config: InviteConfig }) {
           className="pointer-events-none fixed inset-0 z-30 paper-grain"
         />
 
-        {/* Whisper-light Rose Petals Gently Drifting Behind Cards After Doors Open */}
-        {isOpened && <Petals fixed density="low" className="z-[5]" />}
+        {/* Rose Petals Gently Drifting Behind Cards After Doors Open */}
+        {isOpened && <Petals fixed density="medium" className="z-[5]" />}
 
         {/* Delicate Perimeter Gold Frame */}
         <div

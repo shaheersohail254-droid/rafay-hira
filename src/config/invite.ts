@@ -210,8 +210,8 @@ export const invite: InviteConfig = {
     intro: "jharoka",
     music: {
       enabled: true,
-      src: "/audio/a-thousand-years-intro.mp3",
-      title: "Christina Perri — A Thousand Years",
+      src: "/audio/a-thousand-years-center.mp3",
+      title: "A Thousand Years — Piano & Cello",
     },
     countdown: true,
     programme: true,
